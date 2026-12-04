@@ -1,5 +1,15 @@
 # Changelog
 
+## rev 3.5 · 2026-12-04
+
+**Inventory reporting updated.** Inventory data export stopped on 1 December 2026. Sheet 06 now uses the Power Platform Inventory API for inventory and keeps usage and environment exports separate. It notes the API's delegated authentication, scheduled extraction requirement and documented field gaps.
+
+**Monitor guidance updated from Microsoft message-center posts dated 1 December 2026.** Sheet 11 now covers hourly low-latency alert previews (up to 10 rules per tenant), scheduled daily Monitor metric exports, and Power Pages site health metrics in preview. Microsoft's published target GA dates are March 2027 for hourly alerts, February 2027 for metrics export and January 2027 for Power Pages metrics. Power Pages alerts and recommendations are not yet available.
+
+**Dated warning refreshed.** The 15 November 2026 creation deadline is now shown as in effect, with the next deadline on 15 December. The Sources sheet and page revision date are current to 4 December 2026.
+
+Sources: [Important changes](https://learn.microsoft.com/power-platform/important-changes-coming), [Inventory API](https://learn.microsoft.com/power-platform/admin/inventory-api), [data export field mapping](https://learn.microsoft.com/power-platform/admin/inventory-data-availability-differences), [self-service analytics](https://learn.microsoft.com/power-platform/admin/self-service-analytics), [Monitor metrics export](https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export), [low-latency alerts](https://learn.microsoft.com/power-platform/admin/monitoring/alerts), [RM581784](https://mc.merill.net/message/RM581784), [RM581785](https://mc.merill.net/message/RM581785) and [RM581786](https://mc.merill.net/message/RM581786).
+
 ## rev 3.4 · 2026-11-09
 
 **New sheet 12, Strategy.** Four tabs: *Line of sight* (each outcome on sheet 00 traced to decisions, controls, measures and sheets, plus how every decision D1–D10 is reversed and at what cost), *If Microsoft changes* (Microsoft's scheduled dates with pre-decided responses, and fourteen platform eventualities with their early signal and owner), *If the organisation changes* (acquisition, divestiture, region changes, funding model, regulation, demand, with the tenant-to-tenant move drawn step by step) and *If something breaks* (credits, storage, regional outage, deletions, restores, admin loss and the refresh workflow itself, with Microsoft's recovery numbers). Sheet 00 gains the strategic intent and principles the sheet aligns to.
