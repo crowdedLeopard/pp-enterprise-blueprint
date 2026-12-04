@@ -198,7 +198,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <header class="appbar">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#s00" data-sheet="s00"><img src="{{IC:pp}}" alt="Power Platform icon"><span><b>Enterprise Blueprint</b><small>Power Platform target architecture · template rev 3.4</small></span></a>
+      <a class="brand" href="#s00" data-sheet="s00"><img src="{{IC:pp}}" alt="Power Platform icon"><span><b>Enterprise Blueprint</b><small>Power Platform target architecture · template rev 3.5</small></span></a>
       <div class="builton"><span>For</span><svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="12" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="12" width="10" height="10" fill="#00A4EF"/><rect x="12" y="12" width="10" height="10" fill="#FFB900"/></svg><b>Microsoft Power Platform</b></div>
     </div>
     <nav class="tabs" aria-label="Sheets">
@@ -240,9 +240,9 @@ footer p{margin:0 0 4px;max-width:110ch}
 
   <div class="details">
     <div class="panel alert wide">
-      <span class="kicker">Act now · 15 November 2026</span>
+      <span class="kicker">Next deadline · 15 December 2026</span>
       <h2>Unmanaged developer and Dataverse for Teams environments are retiring</h2>
-      <p>From <b>15 Nov 2026</b> nobody can create an unmanaged developer environment or a Dataverse for Teams environment. Unmanaged developer environments are suspended from <b>15 Dec 2026</b> and deleted from <b>15 Jan 2027</b>. Dataverse for Teams environments keep working until <b>15 Sep 2027</b>, are then suspended, and are decommissioned on <b>30 Oct 2027</b> unless upgraded to Dataverse. Developer environments created by routing are managed and unaffected, and each user can hold one managed developer environment. List both types now (Manage › Environments, filter by type and last activity), convert or move what's still needed, and let the rest expire. Sheet 12 keeps the dates.</p>
+      <p>Creation of unmanaged developer environments and Dataverse for Teams environments ended on <b>15 Nov 2026</b>. Existing unmanaged developer environments are suspended from <b>15 Dec 2026</b> and deleted from <b>15 Jan 2027</b>. Existing Dataverse for Teams environments keep working until <b>15 Sep 2027</b>, are then suspended, and are decommissioned on <b>30 Oct 2027</b> unless upgraded to Dataverse. Developer environments created by routing are managed and unaffected, and each user can hold one managed developer environment. Inventory both types, convert or move what's still needed, and let the rest expire. Sheet 12 keeps the dates.</p>
     </div>
 
     <div class="panel alert wide">
@@ -329,7 +329,7 @@ footer p{margin:0 0 4px;max-width:110ch}
         <div class="decision"><span class="id">D5 · RELEASE</span><p>Production accepts <b>managed solutions only</b>, deployed by Pipelines as a service principal. Zone R uses pro-dev CI/CD.</p></div>
         <div class="decision"><span class="id">D6 · PAYING</span><p>A prepaid baseline is pooled and allocated per environment. Growth runs on <b>pay-as-you-go</b> through one billing policy per region × cost owner.</p></div>
         <div class="decision"><span class="id">D7 · AI CREDITS</span><p>AI Builder credits ended on <b>1 Nov 2026</b> for new and renewed licences; existing ones run to contract end. Plan Copilot Credits for every AI Builder use.</p></div>
-        <div class="decision"><span class="id">D8 · TELEMETRY</span><p>Native inventory and data export feed a <b>Fabric governance lakehouse</b>. The CoE Starter Kit is not the base for new build.</p></div>
+        <div class="decision"><span class="id">D8 · TELEMETRY</span><p>The Inventory API and usage and environment exports feed a <b>Fabric governance lakehouse</b> through scheduled loads. The CoE Starter Kit is not the base for new build.</p></div>
         <div class="decision"><span class="id">D9 · AGENTS</span><p>Agents are identities: new ones get an <b>Entra Agent ID</b>. Add quarterly access reviews and zone-specific connector rules.</p></div>
         <div class="decision"><span class="id">D10 · PEOPLE</span><p>A global Platform CoE, regional hubs and BU champions. Three maker tiers with <b>promotion triggers read from inventory</b>.</p></div>
       </div>
@@ -859,7 +859,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <section class="sheet" id="s06" data-title="Reporting" hidden>
   <div class="sheet-hero">
     <div><p class="eyebrow">Sheet 06 · Reporting &amp; control</p><h1>Telemetry to action</h1>
-      <p class="sum">Native sources land daily in a Fabric governance lakehouse, joined to the Entra org chart and the cost-centre hierarchy. One semantic model serves four audiences at four cadences, and every report links to an action, so the loop closes.</p></div>
+      <p class="sum">Native exports and scheduled API queries feed a Fabric governance lakehouse, joined to the Entra org chart and the cost-centre hierarchy. One semantic model serves four audiences at four cadences, and every report links to an action, so the loop closes.</p></div>
     <div><span class="prod-label">Products on this sheet</span><div class="chips">
       <span class="pchip"><img src="{{IC:pp}}" alt="">Inventory</span><span class="pchip"><img src="{{IC:auto}}" alt="">Governance flows</span></div></div>
   </div>
@@ -875,7 +875,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 </defs>
 <text class="s-c" x="20" y="26">SOURCES</text><text class="s-c" x="310" y="26">LAND &amp; MODEL</text><text class="s-c" x="620" y="26">REPORT</text><text class="s-c" x="920" y="26">ACT</text>
 <rect class="s-box" x="20" y="40" width="240" height="46" rx="8"/><image href="{{IC:pp}}" x="236" y="46" width="16" height="16"/><text class="s-h" x="32" y="59">Power Platform Inventory API</text><text class="s-m" x="32" y="76">apps · flows · agents · envs (KQL)</text>
-<rect class="s-box" x="20" y="96" width="240" height="46" rx="8"/><text class="s-h" x="32" y="115">Apps &amp; flows usage export</text><text class="s-m" x="32" y="132">ADLS Gen2, daily (preview)</text>
+<rect class="s-box" x="20" y="96" width="240" height="46" rx="8"/><text class="s-h" x="32" y="115">Usage &amp; environment export</text><text class="s-m" x="32" y="132">ADLS Gen2, daily (preview)</text>
 <rect class="s-box" x="20" y="152" width="240" height="46" rx="8"/><text class="s-h" x="32" y="171">Unified audit log (Purview)</text><text class="s-m" x="32" y="188">maker &amp; admin activity</text>
 <rect class="s-box" x="20" y="208" width="240" height="46" rx="8"/><text class="s-h" x="32" y="227">Application Insights</text><text class="s-m" x="32" y="244">managed envs; flows in preview</text>
 <rect class="s-box" x="20" y="264" width="240" height="46" rx="8"/><text class="s-h" x="32" y="283">Licensing &amp; capacity</text><text class="s-m" x="32" y="300">PPAC reports · Copilot Credits</text>
@@ -1092,7 +1092,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <p class="sum">Four steps, starting with the deadline that has passed (AI Builder, 1 Nov 2026) and the one that can't move (February 2027). Each phase leaves the tenant safer than it found it, so the programme can pause between phases without leaving gaps.</p></div>
   </div>
   <div class="details">
-    <div class="panel phase now"><span class="kicker" style="color:var(--r)">Now · AI Builder window closed; Feb 2027 next</span><h2>Stop the bleeding</h2><ul><li>Inventory AI Builder use; plan Copilot Credits for when existing credits end</li><li>Run the managed-environment licence report; budget before Feb 2027</li><li>Baseline Power Platform Inventory; set up data export (preview)</li><li>Rename and lock down the default environment</li><li>Run cross-tenant isolation reports (preview) to draft the allowlist</li><li>List unmanaged developer and Dataverse for Teams environments; convert, move or let them expire (dates on sheet 12)</li><li>Review the Microsoft-managed Copilot Managed Runtime group and its app-creation switches</li></ul></div>
+    <div class="panel phase now"><span class="kicker" style="color:var(--r)">Now · AI Builder window closed; Feb 2027 next</span><h2>Stop the bleeding</h2><ul><li>Inventory AI Builder use; plan Copilot Credits for when existing credits end</li><li>Run the managed-environment licence report; budget before Feb 2027</li><li>Baseline the Power Platform Inventory API and schedule extraction; retain usage and environment exports</li><li>Rename and lock down the default environment</li><li>Run cross-tenant isolation reports (preview) to draft the allowlist</li><li>List unmanaged developer and Dataverse for Teams environments; convert, move or let them expire (dates on sheet 12)</li><li>Review the Microsoft-managed Copilot Managed Runtime group and its app-creation switches</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 1 · 0–90 days</span><h2>Foundation</h2><ul><li>Create the 26 environment groups and apply six rule baselines by script</li><li>Environment routing for one pilot region, the one with the most active makers</li><li>Billing policies and Azure subscriptions per region, each with a budget</li><li>Pipelines host per geo; deployment service principals</li><li>Enforce tenant isolation with a partner allowlist</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 2 · 3–6 months</span><h2>Scale</h2><ul><li>Routing in every region</li><li>AI lab environment groups per region for agent exploration (sheet 10)</li><li>Default environment clean-out by the migration rules</li><li>ACP in mixed mode on Zone R groups</li><li>Governance lakehouse and Power BI app live; chargeback in the monthly close</li><li>Tier promotion triggers automated</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 3 · 6–12 months</span><h2>Optimise</h2><ul><li>ACP extended to Zone A</li><li>Agent access reviews and Conditional Access (Agent 365 licence; CA enforced in Teams only today)</li><li>Playwright test automation standard for Tier 3</li><li>Unit-cost FinOps targets per region</li><li>Retire any CoE Starter Kit components that remain</li></ul></div>
@@ -1500,7 +1500,7 @@ footer p{margin:0 0 4px;max-width:110ch}
         <div class="dhead"><span class="dcode">PPA-11B</span><span class="dtitle">Signal freshness ladder</span>
           <button class="expand" type="button">⤢ Expand</button></div>
         <div class="dbody">
-<svg viewBox="0 0 1200 300" role="img" aria-label="Monitoring signals grouped by freshness, from minutes (Application Insights) through hourly and daily Monitor alerts, audit, consumption and cost data, to weekly Actions scans and monthly licence reports, each routed to the team that acts.">
+<svg viewBox="0 0 1200 300" role="img" aria-label="Monitoring signals grouped by freshness, from minutes (Application Insights) through hourly preview and daily Monitor alerts, audit, consumption and cost data, to weekly Actions scans and monthly licence reports, each routed to the team that acts.">
 <defs>
   <marker id="m14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0L10,5L0,10z"/></marker>
 </defs>
@@ -1508,8 +1508,8 @@ footer p{margin:0 0 4px;max-width:110ch}
 <text class="s-c s-ca" x="34" y="44">MINUTES</text><text class="s-h" x="34" y="66">Application Insights</text>
 <text class="s-m" x="34" y="90">flows (preview), Dataverse,</text><text class="s-m" x="34" y="108">model-driven apps, agents</text><text class="s-m" x="34" y="126">managed environments only</text><text class="s-m" x="34" y="144">alerts via Azure Monitor</text>
 <rect class="s-box" x="252" y="20" width="220" height="190" rx="12"/>
-<text class="s-c s-ca" x="266" y="44">HOURLY</text><text class="s-h" x="266" y="66">Monitor alerts (1 hour)</text>
-<text class="s-m" x="266" y="90">selected health metrics</text><text class="s-m" x="266" y="108">custom alert rules</text><text class="s-m" x="266" y="126">managed environments only</text>
+<text class="s-c s-ca" x="266" y="44">HOURLY PREVIEW</text><text class="s-h" x="266" y="66">Low-latency alerts</text>
+<text class="s-m" x="266" y="90">supported health metrics</text><text class="s-m" x="266" y="108">up to 10 per tenant</text><text class="s-m" x="266" y="126">managed environments only</text><text class="s-m" x="266" y="144">hourly, not real-time</text>
 <rect class="s-box" x="484" y="20" width="220" height="190" rx="12"/>
 <text class="s-c s-ca" x="498" y="44">DAILY</text><text class="s-h" x="498" y="66">Daily signals</text>
 <text class="s-m" x="498" y="90">Monitor metrics and logs</text><text class="s-m" x="498" y="108">Purview audit (about 24 h)</text><text class="s-m" x="498" y="126">Copilot Studio consumption</text><text class="s-m" x="498" y="144">Azure cost (up to 24 h)</text><text class="s-m" x="498" y="162">Dataverse allocation alerts</text><text class="s-m" x="498" y="180">agent limit notifications</text>
@@ -1533,7 +1533,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <rect class="s-band" x="948" y="245" width="220" height="40" rx="8"/><text class="s-t" x="1058" y="270" text-anchor="middle">FinOps office · regions</text>
 </svg>
         </div>
-        <figcaption><b>Most Power Platform signals are daily, not real-time.</b> Monitor metrics are 24-hour aggregates (a few are hourly), audit events take up to about 24 hours, and so do Azure costs. For anything that needs minutes, such as a failing production flow, use Application Insights and Azure Monitor alerts. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
+        <figcaption><b>Most Power Platform signals are daily, not real-time.</b> Monitor metrics are usually 24-hour aggregates; supported low-latency alerts can use hourly metrics in preview. Audit events take up to about 24 hours, as do Azure costs. For anything that needs minutes, such as a failing production flow, use Application Insights and Azure Monitor alerts. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
       </figure>
       <div class="details">
         <div class="panel wide">
@@ -1542,7 +1542,7 @@ footer p{margin:0 0 4px;max-width:110ch}
             <thead><tr><th>Alert</th><th>Source</th><th>Threshold</th><th>Freshness</th><th>Routed to</th></tr></thead>
             <tbody>
               <tr><td class="k">High-use app, flow or agent unhealthy</td><td>Monitor, predefined by Microsoft, on by default</td><td>Fixed: availability or success rate under 90% for high-use resources</td><td>Daily</td><td>Platform operations</td></tr>
-              <tr><td class="k">Production flow or app degraded</td><td>Monitor custom alert rule (managed environments only)</td><td>Proposal: success rate under 95%</td><td>Daily, or hourly for some metrics</td><td>App owner + regional hub</td></tr>
+              <tr><td class="k">Production flow, app or agent degraded</td><td>Monitor custom alert rule (managed environments only)</td><td>Proposal: success rate under 95%</td><td>Daily; hourly preview, up to 10 rules per tenant</td><td>App owner + regional hub</td></tr>
               <tr><td class="k">Flow run failures</td><td>Application Insights + Azure Monitor alert</td><td>Proposal: 3 failures in 15 minutes</td><td>Minutes</td><td>App owner on-call</td></tr>
               <tr><td class="k">Agent nearing its credit limit</td><td>Copilot Studio agent limit notification</td><td>Proposal: 80% of monthly limit</td><td>Daily</td><td>Agent owner + FinOps</td></tr>
               <tr><td class="k">Environment out of Copilot Credits</td><td>Copilot Studio enforcement and admin notification</td><td>Allocation exhausted; prepaid tenant enforcement at 125%</td><td>Daily</td><td>FinOps office</td></tr>
@@ -1562,7 +1562,10 @@ footer p{margin:0 0 4px;max-width:110ch}
         <div class="panel note"><span class="kicker">Watch out for</span><h2>Common traps</h2><ul>
           <li><b>Audit isn't real-time.</b> Don't build incident response on Purview events alone.</li>
           <li><b>Alerts need managed environments,</b> so the unmanaged default environment is watched through inventory and usage reports instead.</li>
-          <li><b>Agent limits lag.</b> An agent can keep responding for a while after reaching its limit, so set thresholds with a margin.</li></ul></div>
+          <li><b>Hourly alerts are limited.</b> Preview allows one per resource and metric, up to 10 per tenant; they aren't real-time.</li>
+          <li><b>Agent limits lag.</b> An agent can keep responding for a while after reaching its limit, so set thresholds with a margin.</li>
+          <li><b>Monitor metrics export is preview.</b> It returns daily aggregates from the last 30 days, not hourly metrics or alert records; schedule and store exports yourself.</li>
+          <li><b>Power Pages site metrics are in preview.</b> They are daily, and alerts and recommendations aren't available yet.</li></ul></div>
       </div>
     </div>
 
@@ -1573,7 +1576,7 @@ footer p{margin:0 0 4px;max-width:110ch}
         <div class="dhead"><span class="dcode">PPA-11C</span><span class="dtitle">Native first, lakehouse for the joins</span>
           <button class="expand" type="button">⤢ Expand</button></div>
         <div class="dbody">
-<svg viewBox="0 0 1200 380" role="img" aria-label="Questions answered natively in the Power Platform admin center (Inventory, Usage, Monitor, Licensing, Security and Actions) feed, through daily exports and APIs, four lakehouse reports that join platform data with organisation and cost data.">
+<svg viewBox="0 0 1200 380" role="img" aria-label="Questions answered natively in the Power Platform admin center (Inventory, Usage, Monitor including Power Pages metrics, Licensing, Security and Actions) feed, through daily exports and scheduled API queries, four lakehouse reports that join platform data with organisation and cost data.">
 <defs>
   <marker id="m15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0L10,5L0,10z"/></marker>
 </defs>
@@ -1581,12 +1584,12 @@ footer p{margin:0 0 4px;max-width:110ch}
 <text class="s-c" x="24" y="30">ANSWERED NATIVELY IN THE ADMIN CENTER</text>
 <rect class="s-box" x="30" y="44" width="222" height="118" rx="10"/><image href="{{IC:pp}}" x="224" y="51" width="18" height="18"/><text class="s-h" x="44" y="66">Inventory</text><text class="s-m" x="44" y="90">What exists, who owns it?</text><text class="s-m" x="44" y="108">apps, flows, agents, envs</text><text class="s-m" x="44" y="126">harness, owner, created</text>
 <rect class="s-box" x="262" y="44" width="222" height="118" rx="10"/><text class="s-h" x="276" y="66">Usage</text><text class="s-m" x="276" y="90">What's used, by whom?</text><text class="s-m" x="276" y="108">top resources and owners</text>
-<rect class="s-box" x="494" y="44" width="222" height="118" rx="10"/><text class="s-h" x="508" y="66">Monitor</text><text class="s-m" x="508" y="90">Is it healthy?</text><text class="s-m" x="508" y="108">availability, success rates</text><text class="s-m" x="508" y="126">logs and recommendations</text>
+<rect class="s-box" x="494" y="44" width="222" height="118" rx="10"/><text class="s-h" x="508" y="66">Monitor</text><text class="s-m" x="508" y="90">Is it healthy?</text><text class="s-m" x="508" y="108">availability, success rates</text><text class="s-m" x="508" y="126">logs and recommendations</text><text class="s-m" x="508" y="144">Power Pages site metrics</text>
 <rect class="s-box" x="726" y="44" width="222" height="118" rx="10"/><text class="s-h" x="740" y="66">Licensing</text><text class="s-m" x="740" y="90">Who uses which licence?</text><text class="s-m" x="740" y="108">credits by env, agent, user</text><text class="s-m" x="740" y="126">users needing licences</text>
 <rect class="s-box" x="958" y="44" width="222" height="118" rx="10"/><text class="s-h" x="972" y="66">Security · Actions</text><text class="s-m" x="972" y="90">Where are the gaps?</text><text class="s-m" x="972" y="108">security score</text><text class="s-m" x="972" y="126">weekly recommendations</text>
 
 <line class="s-lna" x1="600" y1="176" x2="600" y2="203" marker-end="url(#m15a)"/>
-<text class="s-m s-ca" x="612" y="194">exports, reports and APIs, landed daily</text>
+<text class="s-m s-ca" x="612" y="194">exports and scheduled API queries, landed daily</text>
 
 <rect class="s-band" x="10" y="206" width="1180" height="164" rx="12"/>
 <text class="s-c" x="24" y="226">NEEDS THE GOVERNANCE LAKEHOUSE · JOINS WITH ORG AND COST DATA</text>
@@ -1609,7 +1612,7 @@ footer p{margin:0 0 4px;max-width:110ch}
               <tr><td class="k">FinOps statement</td><td>What does each cost centre owe this month, and why?</td><td>FinOps office, BU finance</td><td>Monthly</td><td>Lakehouse: Azure cost, Copilot Studio consumption, licences</td></tr>
               <tr><td class="k">Licence compliance</td><td>Who runs apps in managed environments without a premium licence?</td><td>Regional hubs</td><td>Monthly, and weekly before Feb 2027</td><td>Native: <i>Users requiring licenses in Managed Environments</i> report</td></tr>
               <tr><td class="k">Agent spend</td><td>Which agents use the most credits, and which are near their limit?</td><td>FinOps office, agent owners</td><td>Weekly</td><td>Native: Licensing › Copilot Studio, downloadable by environment, agent or user</td></tr>
-              <tr><td class="k">Operational health</td><td>Which business-critical apps, flows and agents are degraded?</td><td>Platform operations</td><td>Daily</td><td>Native: Monitor, with pinned critical resources</td></tr>
+              <tr><td class="k">Operational health</td><td>Which business-critical apps, flows, agents and Power Pages sites are degraded?</td><td>Platform operations</td><td>Daily</td><td>Native: Monitor, with pinned critical resources</td></tr>
               <tr><td class="k">Security posture</td><td>Risky sharing, new connectors in Zone R, score trend</td><td>Cyber Defense Center</td><td>Daily</td><td>Native security score + lakehouse over Purview audit</td></tr>
             </tbody>
           </table>
@@ -1619,8 +1622,8 @@ footer p{margin:0 0 4px;max-width:110ch}
           <li>Every number shows its source and its as-of date, because most sources lag by up to a day.</li>
           <li>Every report names the action it drives and who owns that action.</li></ul></div>
         <div class="panel note"><span class="kicker">Watch out for</span><h2>Common traps</h2><ul>
-          <li><b>Data export is in preview</b> and covers apps and flows only. Use the Inventory API for agents.</li>
-          <li><b>The Inventory API needs a delegated admin account.</b> Plan how the scheduled job signs in.</li>
+          <li><b>Inventory data export stopped on 1 Dec 2026.</b> Usage and environment exports continue. The Inventory API covers supported resources, but not every data export field; check the field mapping.</li>
+          <li><b>The Inventory API needs delegated user authentication</b> and doesn't write to storage. Schedule extraction through an Azure service.</li>
           <li><b>Licence reports use 30-day windows.</b> Don't compare them directly with calendar-month cost.</li></ul></div>
       </div>
     </div>
@@ -1838,7 +1841,7 @@ footer p{margin:0 0 4px;max-width:110ch}
           <table class="rt">
             <thead><tr><th>Date</th><th>What happens</th><th>Pre-decided response</th><th>Owner</th></tr></thead>
             <tbody>
-              <tr><td class="k">15 Nov 2026</td><td>No new unmanaged developer environments and no new Dataverse for Teams environments can be created.</td><td>Already covered: developer environments come only through routing (managed). Nothing to do beyond the inventory below.</td><td>Platform CoE</td></tr>
+              <tr><td class="k">15 Nov 2026</td><td>Creation of unmanaged developer environments and Dataverse for Teams environments ended.</td><td>In effect. Inventory existing environments and follow the suspension, deletion and upgrade dates below.</td><td>Platform CoE</td></tr>
               <tr><td class="k">15 Dec 2026</td><td>Existing unmanaged developer environments are suspended; deleted from 15 Jan 2027.</td><td>List them (type Developer, Managed = No). Convert the ones with licensed makers to managed, export solutions from the rest, then let them go.</td><td>Regional hubs</td></tr>
               <tr><td class="k">Feb 2027</td><td>Unlicensed users can't open apps or flows in managed environments.</td><td>Run the <i>Users requiring licenses in Managed Environments</i> report monthly from now; keep auto-claim headroom; keep a demote list for environments that can't be licensed in time.</td><td>FinOps office</td></tr>
               <tr><td class="k">15 Sep 2027</td><td>Dataverse for Teams environments not upgraded to Dataverse are suspended; decommissioned on 30 Oct 2027.</td><td>Inventory by last activity. Upgrade the ones still used (needs free Dataverse capacity equal to their size, and licences). Let the rest expire. Existing 2 GB limits and enforcement stay until then.</td><td>Regional hubs</td></tr>
@@ -1856,7 +1859,7 @@ footer p{margin:0 0 4px;max-width:110ch}
               <tr><td class="k">Copilot Credit pack size, price or the 125% enforcement point changes</td><td>Message center; licensing guide</td><td>Re-run the sizing on sheet 05, re-base allocations and cross-charge rates, FinOps board signs off before the next close.</td><td>05, 11</td></tr>
               <tr><td class="k">The managed-environment licence enforcement date moves</td><td>Licensing page; in-app warnings</td><td>Keep D4. The monthly licence report and the demote list already exist; only the deadline on sheet 00 changes.</td><td>00, 02</td></tr>
               <tr><td class="k">Group rules are added, renamed or get new defaults</td><td>Rules gallery; daily sweep</td><td>Quarterly rule-baseline review. Apply through the Power Platform API or <span class="mono">pac</span> so all regions match; remember a removed rule doesn't undo itself.</td><td>02, 11</td></tr>
-              <tr><td class="k">Data export (preview) or the inventory API changes or is withdrawn</td><td>Monitoring and data export pages</td><td>Lakehouse ingestion isolates reports from the source. Fall back to the admin center Inventory pages and Purview audit (about 24 hours behind).</td><td>06</td></tr>
+              <tr><td class="k">The Inventory API or usage and environment exports change or are withdrawn</td><td>Inventory API, Monitor and data export pages</td><td>Lakehouse ingestion isolates reports from the source. Fall back to the admin center Inventory pages and Purview audit (about 24 hours behind).</td><td>06</td></tr>
               <tr><td class="k">Connector endpoint filtering never leaves preview, or is removed</td><td>Endpoint filtering page</td><td>Nothing in Zone R depends on it: APIM allowlists and VNet delegation are the enforcement. Remove the layer-2 filter rows.</td><td>03, 07</td></tr>
               <tr><td class="k">Microsoft adds an admin switch for the GitHub Copilot harness</td><td>Harness FAQ, checked daily</td><td>Add it as gate 0 of Scenario C and set it per the posture table. Keep the four gates: building still bills credits wherever the harness is allowed.</td><td>10C</td></tr>
               <tr><td class="k">Conditional Access on agent identities extends beyond Teams</td><td>Agent identities page</td><td>Turn it on for Zone R agents first; bring roadmap phase 3 forward.</td><td>07, 09</td></tr>
@@ -2015,7 +2018,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <section class="sheet" id="src" data-title="Sources" hidden>
   <div class="sheet-hero">
     <div><p class="eyebrow">References</p><h1>Sources</h1>
-      <p class="sum">Product facts reflect Microsoft documentation and message-center posts available on 9 November 2026. Confirm licensing figures and dates against your agreement before budgeting.</p></div>
+      <p class="sum">Product facts reflect Microsoft documentation and message-center posts available on 4 December 2026. Confirm licensing figures and dates against your agreement before budgeting.</p></div>
   </div>
   <div class="panel">
     <ol class="sources">
@@ -2046,6 +2049,9 @@ footer p{margin:0 0 4px;max-width:110ch}
       <li><a href="https://learn.microsoft.com/power-platform/admin/environment-groups-rules">Rules for environment groups</a> (28 rules), Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/security/security-overview">Security overview</a>: group-level sharing, IP firewall and cookie binding, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview">Monitor</a> and <a href="https://learn.microsoft.com/power-platform/admin/monitoring/alerts">alerts</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/power-platform/admin/inventory-api">Power Platform inventory API</a>, <a href="https://learn.microsoft.com/power-platform/admin/inventory-data-availability-differences">data export field mapping</a> and <a href="https://learn.microsoft.com/power-platform/admin/self-service-analytics">self-service analytics</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export">Export Monitor metrics with the Power Platform API</a> and <a href="https://learn.microsoft.com/power-platform/admin/monitoring/alerts#monitor-critical-resources-with-low-latency-alerts-preview">low-latency alerts</a>, Microsoft Learn</li>
+      <li><a href="https://mc.merill.net/message/RM581784">RM581784: Monitor metrics export</a>, <a href="https://mc.merill.net/message/RM581785">RM581785: low-latency alerts</a> and <a href="https://mc.merill.net/message/RM581786">RM581786: Power Pages metrics</a>, message-center mirror (1 Dec 2026)</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/capacity-storage">Dataverse capacity-based storage</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/view-license-consumption-issues">License consumption reports</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters">Pay-as-you-go meters</a>, Microsoft Learn</li>
@@ -2068,7 +2074,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 </main>
 
 <footer class="wrap">
-  <p>Power Platform Enterprise Blueprint · template rev 3.4 · 9 November 2026. The reference organisation is fictional; replace its parameters with your own.</p>
+  <p>Power Platform Enterprise Blueprint · template rev 3.5 · 4 December 2026. The reference organisation is fictional; replace its parameters with your own.</p>
   <p>Microsoft, Power Platform, Power Apps, Power Automate, Power Pages, Copilot Studio, Dataverse and AI Builder are trademarks of the Microsoft group of companies. Product icons are Microsoft's official icons, used under its terms for architecture documentation. This is not a Microsoft document.</p>
 </footer>
 
