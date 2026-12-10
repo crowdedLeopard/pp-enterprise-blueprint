@@ -4,6 +4,10 @@
 
 **Retirement warning updated.** The 15 November creation deadline has passed. The overview now highlights the upcoming 15 December suspension of unmanaged developer environments while retaining the later retirement dates. [Microsoft Learn: important changes](https://learn.microsoft.com/power-platform/important-changes-coming).
 
+**Inventory export retirement.** Inventory export stopped after 1 December; remaining usage and environment exports are deprecated. The lakehouse plan now calls for a scheduled Inventory API extract, with delegated authentication and field gaps made explicit. [Microsoft Learn: self-service analytics](https://learn.microsoft.com/power-platform/admin/self-service-analytics), [Inventory API](https://learn.microsoft.com/power-platform/admin/inventory-api) and [field mapping](https://learn.microsoft.com/power-platform/admin/inventory-data-availability-differences).
+
+**Harness naming.** Scenario C uses Microsoft's current name, Microsoft Copilot harness, while retaining the GitHub Copilot inventory label. An agent must consume credits before a limit can be set. [Microsoft Learn: harnesses](https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview) and [harness FAQ](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness).
+
 ## rev 3.4 · 2026-11-09
 
 **New sheet 12, Strategy.** Four tabs: *Line of sight* (each outcome on sheet 00 traced to decisions, controls, measures and sheets, plus how every decision D1–D10 is reversed and at what cost), *If Microsoft changes* (Microsoft's scheduled dates with pre-decided responses, and fourteen platform eventualities with their early signal and owner), *If the organisation changes* (acquisition, divestiture, region changes, funding model, regulation, demand, with the tenant-to-tenant move drawn step by step) and *If something breaks* (credits, storage, regional outage, deletions, restores, admin loss and the refresh workflow itself, with Microsoft's recovery numbers). Sheet 00 gains the strategic intent and principles the sheet aligns to.
