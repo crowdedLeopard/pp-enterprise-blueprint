@@ -8,6 +8,8 @@
 
 **Harness naming.** Scenario C uses Microsoft's current name, Microsoft Copilot harness, while retaining the GitHub Copilot inventory label. An agent must consume credits before a limit can be set. [Microsoft Learn: harnesses](https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview) and [harness FAQ](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness).
 
+**Strategy checks.** The change-triage diagram points to the current roadmap rather than archived release plans. The February 2027 enforcement row now refers to opening apps, as documented, rather than asserting that flows are blocked too. [Microsoft Learn: release plans](https://learn.microsoft.com/power-platform/release-plan/) and [managed environment licensing](https://learn.microsoft.com/power-platform/admin/managed-environment-licensing).
+
 ## rev 3.4 · 2026-11-09
 
 **New sheet 12, Strategy.** Four tabs: *Line of sight* (each outcome on sheet 00 traced to decisions, controls, measures and sheets, plus how every decision D1–D10 is reversed and at what cost), *If Microsoft changes* (Microsoft's scheduled dates with pre-decided responses, and fourteen platform eventualities with their early signal and owner), *If the organisation changes* (acquisition, divestiture, region changes, funding model, regulation, demand, with the tenant-to-tenant move drawn step by step) and *If something breaks* (credits, storage, regional outage, deletions, restores, admin loss and the refresh workflow itself, with Microsoft's recovery numbers). Sheet 00 gains the strategic intent and principles the sheet aligns to.
