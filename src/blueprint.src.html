@@ -254,7 +254,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     <div class="panel alert wide">
       <span class="kicker">Plan now</span>
       <h2>Managed environments need premium licences, enforced from February 2027</h2>
-      <p>Every user who runs an app or cloud flow in a managed environment needs a premium licence (Power Apps Premium, Power Automate Premium or a qualifying Dynamics 365 licence) or a pay-as-you-go meter. Microsoft has shown in-app warnings since June 2026. From February 2027, unlicensed users can't open apps in managed environments. This blueprint makes most environments managed (D4), so run the <i>Users requiring licenses in Managed Environments</i> report and budget for the result before you scale out.</p>
+      <p>Active app and cloud flow use in a managed environment needs appropriate licences or capacity plans. The Power Apps per-app pay-as-you-go meter covers app use, not flow use; flows need their own appropriate coverage. Microsoft has shown in-app warnings since June 2026. From February 2027, users without an appropriate licence can't open apps in managed environments. This blueprint makes most environments managed (D4), so run the <i>Users requiring licenses in Managed Environments</i> report and budget for the result before you scale out.</p>
     </div>
 
     <div class="panel">
@@ -1840,7 +1840,7 @@ footer p{margin:0 0 4px;max-width:110ch}
             <tbody>
               <tr><td class="k">15 Nov 2026</td><td>Regional rollout starts ending creation of unmanaged developer and Dataverse for Teams environments.</td><td>Already covered: developer environments come only through routing (managed). Nothing to do beyond the inventory below.</td><td>Platform CoE</td></tr>
               <tr><td class="k">15 Dec 2026</td><td>Existing unmanaged developer environments are marked suspended but keep working. Deletion starts 15 Jan 2027; recovery is available for 28 days after deletion.</td><td>List them (type Developer, Managed = No). Convert the ones with licensed makers to managed, export solutions from the rest, then let them go.</td><td>Regional hubs</td></tr>
-              <tr><td class="k">Feb 2027</td><td>Unlicensed users can't open apps or flows in managed environments.</td><td>Run the <i>Users requiring licenses in Managed Environments</i> report monthly from now; keep auto-claim headroom; keep a demote list for environments that can't be licensed in time.</td><td>FinOps office</td></tr>
+              <tr><td class="k">Feb 2027</td><td>Users without an appropriate licence can't open apps in managed environments.</td><td>Run the <i>Users requiring licenses in Managed Environments</i> report monthly from now; keep auto-claim headroom; keep a demote list for environments that can't be licensed in time.</td><td>FinOps office</td></tr>
               <tr><td class="k">15 Sep 2027</td><td>Dataverse for Teams environments not upgraded are marked suspended but keep working. Deletion starts 30 Oct 2027; recovery is available for 28 days after deletion.</td><td>Inventory by last activity. Upgrade the ones still used (needs free Dataverse capacity equal to their size, and licences). Let the rest expire. Existing 2 GB limits and enforcement stay until then.</td><td>Regional hubs</td></tr>
               <tr><td class="k">Contract end</td><td>Existing AI Builder credits stop; AI Builder features draw Copilot Credits.</td><td>Allocation planned per environment on sheet 05; auto-renew off on AI Builder add-ons.</td><td>FinOps office</td></tr>
             </tbody>
