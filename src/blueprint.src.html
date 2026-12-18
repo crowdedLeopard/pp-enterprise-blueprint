@@ -198,7 +198,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <header class="appbar">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#s00" data-sheet="s00"><img src="{{IC:pp}}" alt="Power Platform icon"><span><b>Enterprise Blueprint</b><small>Power Platform target architecture · template rev 3.4</small></span></a>
+      <a class="brand" href="#s00" data-sheet="s00"><img src="{{IC:pp}}" alt="Power Platform icon"><span><b>Enterprise Blueprint</b><small>Power Platform target architecture · template rev 3.5</small></span></a>
       <div class="builton"><span>For</span><svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="12" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="12" width="10" height="10" fill="#00A4EF"/><rect x="12" y="12" width="10" height="10" fill="#FFB900"/></svg><b>Microsoft Power Platform</b></div>
     </div>
     <nav class="tabs" aria-label="Sheets">
@@ -228,7 +228,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     <div>
       <p class="eyebrow">Template · Power Platform target architecture</p>
       <h1>Power Platform Enterprise Blueprint</h1>
-      <p class="sum">A reference architecture for running Power Apps, Power Automate and Copilot Studio in a global organisation. It covers how environments are laid out, how data policies stack, how capacity is paid for and charged back, and how the platform reports on itself. Each sheet shows a diagram first, then the detail behind it. Sheet 10 works through common governance scenarios, such as cross-charging and restricting the GitHub Copilot harness. Sheet 11 covers the operating loop: control, monitor, report and cross-charge. Sheet 12 ties business outcomes to the decisions, controls and measures, and pre-decides the response to each eventuality: Microsoft changes, organisation changes and incidents.</p>
+      <p class="sum">A reference architecture for running Power Apps, Power Automate and Copilot Studio in a global organisation. It covers how environments are laid out, how data policies stack, how capacity is paid for and charged back, and how the platform reports on itself. Each sheet shows a diagram first, then the detail behind it. Sheet 10 works through common governance scenarios, such as cross-charging and restricting the Microsoft Copilot harness. Sheet 11 covers the operating loop: control, monitor, report and cross-charge. Sheet 12 ties business outcomes to the decisions, controls and measures, and pre-decides the response to each eventuality: Microsoft changes, organisation changes and incidents.</p>
     </div>
     <div class="stats">
       <div class="stat"><b>5</b><span>operating regions, each owning its P&amp;L</span></div>
@@ -240,9 +240,9 @@ footer p{margin:0 0 4px;max-width:110ch}
 
   <div class="details">
     <div class="panel alert wide">
-      <span class="kicker">Act now · 15 November 2026</span>
-      <h2>Unmanaged developer and Dataverse for Teams environments are retiring</h2>
-      <p>From <b>15 Nov 2026</b> nobody can create an unmanaged developer environment or a Dataverse for Teams environment. Unmanaged developer environments are suspended from <b>15 Dec 2026</b> and deleted from <b>15 Jan 2027</b>. Dataverse for Teams environments keep working until <b>15 Sep 2027</b>, are then suspended, and are decommissioned on <b>30 Oct 2027</b> unless upgraded to Dataverse. Developer environments created by routing are managed and unaffected, and each user can hold one managed developer environment. List both types now (Manage › Environments, filter by type and last activity), convert or move what's still needed, and let the rest expire. Sheet 12 keeps the dates.</p>
+      <span class="kicker">In effect · act before 15 January 2027</span>
+      <h2>Unmanaged developer environments are being suspended</h2>
+      <p>Since <b>15 Nov 2026</b> nobody can create an unmanaged developer environment or a Dataverse for Teams environment. The unmanaged developer suspension rollout started on <b>15 Dec 2026</b>. Suspension is a warning state: the environment keeps working. Deletion starts on <b>15 Jan 2027</b>, with 28 days to recover an environment before permanent deletion. Dataverse for Teams environments keep working after their suspension rollout starts on <b>15 Sep 2027</b>; deletion starts on <b>30 Oct 2027</b>, with the same 28-day recovery window unless they are upgraded to Dataverse. Developer environments created by routing are managed and unaffected, and each user can hold one managed developer environment. List both types now (Manage › Environments, filter by type and last activity), then convert or move what's still needed. Sheet 12 keeps the dates.</p>
     </div>
 
     <div class="panel alert wide">
@@ -325,11 +325,11 @@ footer p{margin:0 0 4px;max-width:110ch}
         <div class="decision"><span class="id">D1 · TENANT SHAPE</span><p>One global tenant. Environment groups are cut by <b>tier × region</b> to mirror the operating regions.</p></div>
         <div class="decision"><span class="id">D2 · DEFAULT ENV</span><p>The default environment becomes <b>Personal Productivity</b>: core Microsoft 365 and non-blockable connectors only, routing on, Share with Everyone off.</p></div>
         <div class="decision"><span class="id">D3 · DATA ZONES</span><p>Three zones: <span class="tag tg">G</span> personal, <span class="tag ta">A</span> business, <span class="tag tr">R</span> restricted; every environment group belongs to exactly one zone. Allowlisting starts in Zone R.</p></div>
-        <div class="decision"><span class="id">D4 · MANAGED</span><p>Every environment except the default is <b>managed</b>, so group rules hold the settings. Dataverse for Teams environments are upgraded to Dataverse or left to expire (30 Oct 2027). The trade-off: users of managed environments need premium licences, enforced from Feb 2027.</p></div>
+        <div class="decision"><span class="id">D4 · MANAGED</span><p>Every environment except the default is <b>managed</b>, so group rules hold the settings. Dataverse for Teams environments are upgraded to Dataverse or left for deletion starting 30 Oct 2027. The trade-off: users of managed environments need premium licences, enforced from Feb 2027.</p></div>
         <div class="decision"><span class="id">D5 · RELEASE</span><p>Production accepts <b>managed solutions only</b>, deployed by Pipelines as a service principal. Zone R uses pro-dev CI/CD.</p></div>
         <div class="decision"><span class="id">D6 · PAYING</span><p>A prepaid baseline is pooled and allocated per environment. Growth runs on <b>pay-as-you-go</b> through one billing policy per region × cost owner.</p></div>
         <div class="decision"><span class="id">D7 · AI CREDITS</span><p>AI Builder credits ended on <b>1 Nov 2026</b> for new and renewed licences; existing ones run to contract end. Plan Copilot Credits for every AI Builder use.</p></div>
-        <div class="decision"><span class="id">D8 · TELEMETRY</span><p>Native inventory and data export feed a <b>Fabric governance lakehouse</b>. The CoE Starter Kit is not the base for new build.</p></div>
+        <div class="decision"><span class="id">D8 · TELEMETRY</span><p>The Inventory API and supported usage exports feed a <b>Fabric governance lakehouse</b>. The CoE Starter Kit is not the base for new build.</p></div>
         <div class="decision"><span class="id">D9 · AGENTS</span><p>Agents are identities: new ones get an <b>Entra Agent ID</b>. Add quarterly access reviews and zone-specific connector rules.</p></div>
         <div class="decision"><span class="id">D10 · PEOPLE</span><p>A global Platform CoE, regional hubs and BU champions. Three maker tiers with <b>promotion triggers read from inventory</b>.</p></div>
       </div>
@@ -598,7 +598,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     <div class="panel">
       <h2>Creation &amp; clean-up</h2>
       <ul>
-        <li><b>Creation is restricted.</b> Only admins create production, sandbox and trial environments. Developer environments come only through routing, which creates managed ones, one per user; unmanaged developer environments can't be created after 15 Nov 2026 and are deleted from 15 Jan 2027. Everything else goes through an intake form.</li>
+        <li><b>Creation is restricted.</b> Only admins create production, sandbox and trial environments. Developer environments come only through routing, which creates managed ones, one per user. New unmanaged developer environments were blocked from 15 Nov 2026; the suspension rollout started on 15 Dec 2026, and deletion starts on 15 Jan 2027. Everything else goes through an intake form.</li>
         <li><b>Copilot Managed Runtime routing is always on (preview).</b> Microsoft enables routing for Copilot Managed Runtime in every tenant and keeps a Microsoft-managed default environment group for it; neither can be removed. Because this blueprint routes only the licensed-maker security groups, makers outside them can't build Copilot Managed Runtime apps until you add them or create an <i>Everyone</i> rule, which must be last in priority. The Copilot Studio app-creation path itself can be turned off or scoped to security groups in the Microsoft 365 admin center (<i>Set up app creation spaces</i>).</li>
         <li><b>Licence auto-claim is on.</b> A user who opens a premium or managed-environment app gets a Power Apps licence, if one is free in the pool. Keep headroom in the pool, because unlicensed users are blocked in managed environments from February 2027.</li>
         <li><b>The default environment gets cleaned out.</b> Shared multi-maker assets move to shared dev, then production. Single-maker assets move to the owner's dev environment. Anything unused for 90 days goes to quarantine after the owner is told.</li>
@@ -670,7 +670,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <rect class="s-box" x="766" y="408" width="176" height="36" rx="8"/><text class="s-t" x="854" y="430" text-anchor="middle">Exchange mail-flow rules</text>
 </svg>
     </div>
-    <figcaption><b>Three layers, one decision.</b> Layer 1 changes rarely and is agreed with the Cyber Defense Center. Layer 2 is where most connector requests land. Layer 3 covers certified connectors only. Custom and HTTP connectors, and the Copilot Studio virtual connectors for channels, authentication and knowledge sources, stay on layer 2. That's why APIM is the only allowlisted custom-connector host, and why Zone R stays in mixed mode rather than ACP-only. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
+    <figcaption><b>Three layers, one decision.</b> Layer 1 changes rarely and is agreed with the Cyber Defense Center. Layer 2 is where most connector requests land. Layer 3 covers certified connectors and MCP servers only. Custom and HTTP connectors, endpoint filtering and remaining virtual connectors stay on layer 2. Use the dedicated agent settings for channels, authentication, skills and knowledge. That's why APIM is the only allowlisted custom-connector host, and why Zone R stays in mixed mode rather than ACP-only. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
   </figure>
   <div class="details">
     <div class="panel wide">
@@ -689,14 +689,14 @@ footer p{margin:0 0 4px;max-width:110ch}
           <tr><td class="k">MCP servers (agent tools)</td><td>Blocked</td><td>Blocked by default; exception</td><td>Allow per named server</td></tr>
           <tr><td class="k">Consumer social, personal mail &amp; storage</td><td>Blocked</td><td>Blocked</td><td>Not on allowlist</td></tr>
           <tr><td class="k">Desktop flow modules (RPA)</td><td>Blocked (modules must be classified explicitly)</td><td>Approved module list</td><td>Layer 2: approved modules classified explicitly</td></tr>
-          <tr><td class="k">Copilot Studio channels, authentication, knowledge (virtual connectors)</td><td>Teams and Microsoft 365 channels only; authentication required</td><td>Adds SharePoint channel; public websites blocked</td><td>Layer 2 policy; public websites and Bing search off</td></tr>
+          <tr><td class="k">Copilot Studio channels, authentication, skills and knowledge</td><td>Teams and Microsoft 365 channels only; authentication required</td><td>Adds SharePoint channel; public websites blocked</td><td>Dedicated agent settings; public websites and Bing search off</td></tr>
           <tr><td class="k">Newly released connectors</td><td>Blocked by default</td><td>Non-business until reviewed</td><td>Not on allowlist until reviewed</td></tr>
         </tbody>
       </table>
     </div>
     <div class="panel note wide">
       <span class="kicker">Status check</span>
-      <p>Microsoft Learn documents ACP as generally available per workload once design-time enforcement reaches that maker portal (Power Automate, then Copilot Studio, then Power Apps). Until then it is enforced at runtime only for that workload. Start in mixed mode (the default). Don't switch Zone R to ACP-only while custom, HTTP, desktop-flow and Copilot Studio virtual-connector controls still live in the classic layer 2 policy. Endpoint filtering is still in preview and doesn't evaluate values held in environment variables.</p>
+      <p>Microsoft Learn documents ACP as generally available per workload once design-time enforcement reaches that maker portal (Power Automate, then Copilot Studio, then Power Apps). Until then it is enforced at runtime only for that workload. Start in mixed mode (the default). Configure the dedicated agent settings for channels, authentication, skills and knowledge. Keep Zone R in mixed mode while custom and HTTP connectors, endpoint filtering or remaining virtual-connector controls still depend on the classic policy. Endpoint filtering is still in preview and doesn't evaluate values held in environment variables.</p>
     </div>
   </div>
 </section>
@@ -1092,7 +1092,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <p class="sum">Four steps, starting with the deadline that has passed (AI Builder, 1 Nov 2026) and the one that can't move (February 2027). Each phase leaves the tenant safer than it found it, so the programme can pause between phases without leaving gaps.</p></div>
   </div>
   <div class="details">
-    <div class="panel phase now"><span class="kicker" style="color:var(--r)">Now · AI Builder window closed; Feb 2027 next</span><h2>Stop the bleeding</h2><ul><li>Inventory AI Builder use; plan Copilot Credits for when existing credits end</li><li>Run the managed-environment licence report; budget before Feb 2027</li><li>Baseline Power Platform Inventory; set up data export (preview)</li><li>Rename and lock down the default environment</li><li>Run cross-tenant isolation reports (preview) to draft the allowlist</li><li>List unmanaged developer and Dataverse for Teams environments; convert, move or let them expire (dates on sheet 12)</li><li>Review the Microsoft-managed Copilot Managed Runtime group and its app-creation switches</li></ul></div>
+    <div class="panel phase now"><span class="kicker" style="color:var(--r)">Now · AI Builder window closed; Feb 2027 next</span><h2>Stop the bleeding</h2><ul><li>Inventory AI Builder use; plan Copilot Credits for when existing credits end</li><li>Run the managed-environment licence report; budget before Feb 2027</li><li>Baseline Power Platform Inventory with a scheduled Inventory API query; keep supported usage and environment exports</li><li>Rename and lock down the default environment</li><li>Run cross-tenant isolation reports (preview) to draft the allowlist</li><li>List unmanaged developer and Dataverse for Teams environments; convert, move or let them expire (dates on sheet 12)</li><li>Review the Microsoft-managed Copilot Managed Runtime group and its app-creation switches</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 1 · 0–90 days</span><h2>Foundation</h2><ul><li>Create the 26 environment groups and apply six rule baselines by script</li><li>Environment routing for one pilot region, the one with the most active makers</li><li>Billing policies and Azure subscriptions per region, each with a budget</li><li>Pipelines host per geo; deployment service principals</li><li>Enforce tenant isolation with a partner allowlist</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 2 · 3–6 months</span><h2>Scale</h2><ul><li>Routing in every region</li><li>AI lab environment groups per region for agent exploration (sheet 10)</li><li>Default environment clean-out by the migration rules</li><li>ACP in mixed mode on Zone R groups</li><li>Governance lakehouse and Power BI app live; chargeback in the monthly close</li><li>Tier promotion triggers automated</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 3 · 6–12 months</span><h2>Optimise</h2><ul><li>ACP extended to Zone A</li><li>Agent access reviews and Conditional Access (Agent 365 licence; CA enforced in Teams only today)</li><li>Playwright test automation standard for Tier 3</li><li>Unit-cost FinOps targets per region</li><li>Retire any CoE Starter Kit components that remain</li></ul></div>
@@ -1100,7 +1100,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <li>Confirm the tenant home geo, and whether any region needs its own personal-productivity environment.</li>
       <li>Sovereign-cloud jurisdictions (for example China): a separate tenant, or no Power Platform there.</li>
       <li>Confirm that central licence funding with chargeback (sheet 05) survives each region's budget review.</li>
-      <li>Dataverse for Teams environments still in use: upgrade to Dataverse (needs capacity and licences) before 15 Sep 2027, or let them expire on 30 Oct 2027.</li>
+      <li>Dataverse for Teams environments still in use: upgrade to Dataverse (needs capacity and licences) before deletion starts on 30 Oct 2027.</li>
       <li>Which eventualities on sheet 12 get a funded contingency this year, for example self-service disaster recovery for Zone R production.</li>
       <li>How fast to move Zone A from classic data policies to ACP once Zone R is stable.</li></ul></div>
   </div>
@@ -1119,7 +1119,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     <div class="scen-tabs" role="tablist" aria-label="Scenarios">
       <button class="scen-tab" type="button" role="tab" aria-selected="true" data-target="sc-a"><span class="sl">SCENARIO A</span>Cross-charge costs<small>Bill each business unit for what it uses</small></button>
       <button class="scen-tab" type="button" role="tab" aria-selected="false" data-target="sc-b"><span class="sl">SCENARIO B</span>Different connector sets<small>Give teams access to different connectors</small></button>
-      <button class="scen-tab" type="button" role="tab" aria-selected="false" data-target="sc-c"><span class="sl">SCENARIO C</span>Restrict the GitHub Copilot harness<small>Control who builds, where, and spend</small></button>
+      <button class="scen-tab" type="button" role="tab" aria-selected="false" data-target="sc-c"><span class="sl">SCENARIO C</span>Restrict the Microsoft Copilot harness<small>Control who builds, where, and spend</small></button>
     </div>
 
     <!-- ---------- Scenario A ---------- -->
@@ -1273,7 +1273,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 
 <rect class="s-band" x="10" y="380" width="1180" height="78" rx="12"/>
 <text class="s-c" x="24" y="400">OUTSIDE THE ALLOWLIST POLICY</text>
-<text class="s-m" x="24" y="422">Custom and HTTP connectors aren't covered by advanced connector policies yet. Keep a classic data policy on every group, with endpoint filtering to your API gateway.</text>
+<text class="s-m" x="24" y="422">Custom, HTTP and remaining virtual controls still need classic data policies. Agent channels, authentication, skills and knowledge use dedicated settings.</text>
 <text class="s-m" x="24" y="442">MCP servers can only be allowed or blocked as a whole server, not tool by tool.</text>
 </svg>
         </div>
@@ -1288,7 +1288,7 @@ footer p{margin:0 0 4px;max-width:110ch}
             <li><b>Restrict risky connectors by action.</b> Set them to <i>SomeAllowed</i> and list only the permitted actions, such as read-only Salesforce or named SAP calls.</li>
             <li><b>Bind each environment to an Entra security group</b> and give its members the maker role through a Dataverse group team.</li>
             <li><b>Publish an access package per pack</b> in Entra ID Governance. Require approval from the BU champion, set a 180-day expiry and add a quarterly access review.</li>
-            <li><b>Run in mixed mode and keep the classic policy.</b> Watch for blocked attempts and fix the allowlist. ACP-only isn't an option while custom, HTTP and Copilot Studio virtual connectors are governed by the classic policy (sheet 03).</li>
+            <li><b>Run in mixed mode and keep the classic policy.</b> Watch for blocked attempts and fix the allowlist. ACP-only isn't an option while custom, HTTP, endpoint filtering or remaining virtual connectors are governed by the classic policy (sheet 03).</li>
           </ol>
         </div>
         <div class="panel note">
@@ -1307,13 +1307,13 @@ footer p{margin:0 0 4px;max-width:110ch}
 
     <!-- ---------- Scenario C ---------- -->
     <div class="scenario" id="sc-c" role="tabpanel" hidden>
-      <p class="question">How do we stop agents built on the GitHub Copilot harness from running up Copilot Credits or reaching data they shouldn't, while still letting approved teams use them?</p>
+      <p class="question">How do we stop agents built on the Microsoft Copilot harness from running up Copilot Credits or reaching data they shouldn't, while still letting approved teams use them?</p>
       <figure class="diagram">
-        <div class="dhead"><span class="dcode">PPA-10C</span><span class="dtitle">Four gates for GitHub Copilot harness agents</span>
+        <div class="dhead"><span class="dcode">PPA-10C</span><span class="dtitle">Four gates for Microsoft Copilot harness agents</span>
           <span class="legend"><span><i class="lp"></i>Spend gate</span></span>
           <button class="expand" type="button">⤢ Expand</button></div>
         <div class="dbody">
-<svg viewBox="0 0 1200 342" role="img" aria-label="A new agent on the GitHub Copilot harness must pass four gates before it runs: who can build (security group and maker role), where it can run (environment class), what it can reach (data policies and connector allowlists), and how much it can spend (allocation, no tenant-pool draw, agent limits). A daily automation finds new harness agents and applies limits.">
+<svg viewBox="0 0 1200 342" role="img" aria-label="A new agent on the Microsoft Copilot harness must pass four gates before it runs: who can build (security group and maker role), where it can run (environment class), what it can reach (data policies and connector allowlists), and how much it can spend (allocation, no tenant-pool draw, agent limits). A daily automation finds new harness agents and applies limits.">
 <defs>
   <marker id="m12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0L10,5L0,10z"/></marker>
   <marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0L10,5L0,10z"/></marker>
@@ -1361,7 +1361,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <path class="s-lna" d="M951,284 V233" marker-end="url(#m12a)"/>
 </svg>
         </div>
-        <figcaption><b>Microsoft states there is no setting that turns the GitHub Copilot harness on or off</b>, and the <i>Copilot Studio authors</i> tenant setting is not an access block for it. So you control it at four gates: who can build, where an agent can run, what it can reach, and how much it can spend. The harness is a Copilot Studio runtime, not the GitHub Copilot service, and customer data isn't sent to GitHub. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
+        <figcaption><b>Microsoft states there is no setting that turns the Microsoft Copilot harness on or off</b>, and the <i>Copilot Studio authors</i> tenant setting is not an access block for it. So you control it at four gates: who can build, where an agent can run, what it can reach, and how much it can spend. The harness is a Copilot Studio runtime. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
       </figure>
       <div class="details">
         <div class="panel wide">
@@ -1382,8 +1382,8 @@ footer p{margin:0 0 4px;max-width:110ch}
             <li><b>Set the add-on capacity assignment tenant setting</b> to "Only specific admins". Control who can author with environment security groups and Dataverse security roles (Environment Maker or a custom role). The <i>Copilot Studio authors</i> setting only identifies pay-as-you-go authors; it doesn't block anyone from the harness.</li>
             <li><b>Publish the rule <i>Cost controls – Draw from tenant credit pool</i> = off</b> on Zone G and AI lab groups, and don't link a billing policy to them.</li>
             <li><b>Create AI lab groups per region.</b> Allocate credits, then bind each environment to a security group and an access package.</li>
-            <li><b>Tighten what lab agents can reach.</b> In the classic data policy, block <i>Knowledge source with public websites and data</i> and unneeded channel connectors, and turn off Bing search on the environment. Use the group rules <i>Knowledge sources for agents</i> and <i>Skills in Copilot Studio</i>. In ACP, allow MCP servers by name only in Zone R.</li>
-            <li><b>Automate daily:</b> find agents with harness = GitHub Copilot in inventory, apply your development limit with Stop usage, and notify the owner. Block or quarantine agents that breach policy. Admin center has no tenant-wide default agent limit, and the inventory API needs a delegated admin account.</li>
+            <li><b>Tighten what lab agents can reach.</b> Use the dedicated agent settings for channels, authentication, skills and knowledge, and turn off Bing search on the environment. Match any legacy virtual-connector settings while mixed mode is in use. In ACP, allow MCP servers by name only in Zone R.</li>
+            <li><b>Automate daily:</b> find agents with inventory harness = GitHub Copilot (the current UI label), apply your development limit with Stop usage, and notify the owner. Block or quarantine agents that breach policy. Admin center has no tenant-wide default agent limit, and the inventory API needs a delegated admin account.</li>
             <li><b>Promote to production through the review its zone requires</b> (sheet 08): Tier 2 for read-only agents in Zone A, Tier 3 for agents that take actions in Zone R, each with a cost owner, funding and a demand-based limit.</li>
           </ol>
         </div>
@@ -1395,11 +1395,11 @@ footer p{margin:0 0 4px;max-width:110ch}
             <li><b>Building isn't free.</b> Building, previewing, testing and evaluating all consume credits, before anything is published. An environment with no credits is the closest thing to a block.</li>
             <li><b>Developer and trial environments are billed.</b> They moved to usage-based billing on 1 Sep 2026, so routed personal dev environments need the zero-credit posture above.</li>
             <li><b>Capacity controls hit everything in an environment</b>: standard agents, agent flows, prompts and harness agents alike. Check before you change them.</li>
-            <li><b>The Harness column is admin-center only.</b> Automation has to derive the harness from inventory fields until <span class="mono">properties.harness</span> is returned.</li>
+            <li><b>The Harness column is admin-center only.</b> Microsoft calls the feature the Microsoft Copilot harness, while the current inventory filter value remains GitHub Copilot. Automation has to derive the harness from inventory fields until <span class="mono">properties.harness</span> is returned.</li>
             <li><b>Apps are not agents.</b> Copilot Studio's <i>Create apps</i> path (preview) runs on Copilot Managed Runtime, and that path does have a switch: turn it off, or scope it to security groups, in the Microsoft 365 admin center. Harness agents have no such switch.</li>
           </ul>
         </div>
-        <div class="panel wide"><span class="kicker">Sources</span><p><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness">FAQ: can I turn off the GitHub Copilot harness?</a> · <a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/">Copilot Managed Runtime: app-creation paths and their switches</a> · <a href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/licensing/authors-access">Copilot Studio authors setting and harness access</a> · <a href="https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview">Harnesses in Copilot Studio</a> · <a href="https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness">Manage costs for GitHub Copilot harness agents</a> · <a href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/govern-credit-consumption">Govern Copilot Credit consumption</a> · <a href="https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention">Configure data policies for agents</a></p></div>
+        <div class="panel wide"><span class="kicker">Sources</span><p><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness">FAQ: can I turn off the Microsoft Copilot harness?</a> · <a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/">Copilot Managed Runtime: app-creation paths and their switches</a> · <a href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/licensing/authors-access">Copilot Studio authors setting and harness access</a> · <a href="https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview">Harnesses in Copilot Studio</a> · <a href="https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness">Manage costs for Microsoft Copilot harness agents</a> · <a href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/govern-credit-consumption">Govern Copilot Credit consumption</a> · <a href="https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention">Configure data policies for agents</a></p></div>
       </div>
     </div>
   </div>
@@ -1619,8 +1619,8 @@ footer p{margin:0 0 4px;max-width:110ch}
           <li>Every number shows its source and its as-of date, because most sources lag by up to a day.</li>
           <li>Every report names the action it drives and who owns that action.</li></ul></div>
         <div class="panel note"><span class="kicker">Watch out for</span><h2>Common traps</h2><ul>
-          <li><b>Data export is in preview</b> and covers apps and flows only. Use the Inventory API for agents.</li>
-          <li><b>The Inventory API needs a delegated admin account.</b> Plan how the scheduled job signs in.</li>
+          <li><b>Inventory data export ended on 1 Dec 2026.</b> Use a scheduled Inventory API query for inventory. Supported usage and environment data exports continue for now.</li>
+          <li><b>The Inventory API needs a delegated admin account.</b> Plan how the scheduled job signs in, and compare the API fields with the retired export schema before migration.</li>
           <li><b>Licence reports use 30-day windows.</b> Don't compare them directly with calendar-month cost.</li></ul></div>
       </div>
     </div>
@@ -1756,7 +1756,7 @@ footer p{margin:0 0 4px;max-width:110ch}
               <tr><td class="k">Regions pay for what they use</td><td>D6 pay-as-you-go for growth; D1 groups by tier × region</td><td>One billing policy per region × cost owner; per-environment Copilot Credit allocation; <i>Draw from tenant credit pool</i> off; monthly statement</td><td>Cost ownership 100%; credit burn vs allocation, alert at 80%</td><td>05, 10A, 11</td></tr>
               <tr><td class="k">Data stays in its zone</td><td>D3 three zones; D2 default environment as personal productivity</td><td>Classic data policies per zone; advanced connector policy allowlists in Zone R; tenant isolation; APIM as the only host for custom and HTTP connectors</td><td>Zone R exceptions under 10, none expired; default-environment hygiene 0</td><td>03, 07, 10B</td></tr>
               <tr><td class="k">Agents scale without surprise bills</td><td>D7 Copilot Credits plan; D9 agents are identities</td><td>Allocation per environment; agent monthly limits with Stop usage; zero-credit personal dev; Entra Agent ID and quarterly reviews</td><td>Credit burn vs allocation; agent identity hygiene 100%</td><td>05, 07, 10C</td></tr>
-              <tr><td class="k">Audit-ready at any time</td><td>D4 managed everywhere; D8 lakehouse telemetry</td><td>Group rules lock settings; Purview audit; inventory and data export into the lakehouse; report pack with owners</td><td>Governance coverage 100%; production ALM compliance 100%</td><td>02, 06, 11</td></tr>
+              <tr><td class="k">Audit-ready at any time</td><td>D4 managed everywhere; D8 lakehouse telemetry</td><td>Group rules lock settings; Purview audit; Inventory API and supported exports into the lakehouse; report pack with owners</td><td>Governance coverage 100%; production ALM compliance 100%</td><td>02, 06, 11</td></tr>
               <tr><td class="k">Makers productive in minutes</td><td>D2 routing to governed developer environments; D10 maker tiers</td><td>Environment routing for licensed makers; licence auto-claim with headroom; tier promotion triggers read from inventory</td><td>Time to environment under 2 business days</td><td>02, 08</td></tr>
               <tr><td class="k">Nothing depends on one person</td><td>D5 Pipelines as a service principal; D10 CoE, hubs, champions</td><td>Delegated deployment; PIM for admin roles; one champion per 50 makers; orphan reassignment within 30 days</td><td>Orphaned assets under 1%</td><td>04, 07, 08</td></tr>
             </tbody>
@@ -1838,10 +1838,10 @@ footer p{margin:0 0 4px;max-width:110ch}
           <table class="rt">
             <thead><tr><th>Date</th><th>What happens</th><th>Pre-decided response</th><th>Owner</th></tr></thead>
             <tbody>
-              <tr><td class="k">15 Nov 2026</td><td>No new unmanaged developer environments and no new Dataverse for Teams environments can be created.</td><td>Already covered: developer environments come only through routing (managed). Nothing to do beyond the inventory below.</td><td>Platform CoE</td></tr>
-              <tr><td class="k">15 Dec 2026</td><td>Existing unmanaged developer environments are suspended; deleted from 15 Jan 2027.</td><td>List them (type Developer, Managed = No). Convert the ones with licensed makers to managed, export solutions from the rest, then let them go.</td><td>Regional hubs</td></tr>
-              <tr><td class="k">Feb 2027</td><td>Unlicensed users can't open apps or flows in managed environments.</td><td>Run the <i>Users requiring licenses in Managed Environments</i> report monthly from now; keep auto-claim headroom; keep a demote list for environments that can't be licensed in time.</td><td>FinOps office</td></tr>
-              <tr><td class="k">15 Sep 2027</td><td>Dataverse for Teams environments not upgraded to Dataverse are suspended; decommissioned on 30 Oct 2027.</td><td>Inventory by last activity. Upgrade the ones still used (needs free Dataverse capacity equal to their size, and licences). Let the rest expire. Existing 2 GB limits and enforcement stay until then.</td><td>Regional hubs</td></tr>
+              <tr><td class="k">15 Nov 2026</td><td>No new unmanaged developer environments and no new Dataverse for Teams environments can be created.</td><td>Already covered: developer environments come only through routing (managed). Check the inventory for any missed legacy environments.</td><td>Platform CoE</td></tr>
+              <tr><td class="k">15 Dec 2026</td><td>The unmanaged developer suspension rollout starts. Suspension is a warning state; deletion starts on 15 Jan 2027.</td><td>List them (type Developer, Managed = No). Convert the ones with licensed makers to managed, export solutions from the rest, and recover from deletion within 28 days if needed.</td><td>Regional hubs</td></tr>
+              <tr><td class="k">Feb 2027</td><td>Unlicensed users can't open apps in managed environments.</td><td>Run the <i>Users requiring licenses in Managed Environments</i> report monthly from now; keep auto-claim headroom; keep a demote list for environments that can't be licensed in time.</td><td>FinOps office</td></tr>
+              <tr><td class="k">15 Sep 2027</td><td>The Dataverse for Teams suspension rollout starts. Suspension is a warning state; deletion starts on 30 Oct 2027.</td><td>Inventory by last activity. Upgrade the ones still used (needs free Dataverse capacity equal to their size, and licences). Recover from deletion within 28 days if needed. Existing 2 GB limits stay until then.</td><td>Regional hubs</td></tr>
               <tr><td class="k">Contract end</td><td>Existing AI Builder credits stop; AI Builder features draw Copilot Credits.</td><td>Allocation planned per environment on sheet 05; auto-renew off on AI Builder add-ons.</td><td>FinOps office</td></tr>
             </tbody>
           </table>
@@ -1852,13 +1852,13 @@ footer p{margin:0 0 4px;max-width:110ch}
             <thead><tr><th>Eventuality</th><th>Early signal</th><th>Pre-decided response</th><th>Touches</th></tr></thead>
             <tbody>
               <tr><td class="k">Advanced connector policies add custom and HTTP connectors as a rule type</td><td>ACP page, <i>Known limitations</i>; message center</td><td>Move Zone R groups from mixed mode to <i>Advanced connector policies only</i> one group at a time, then Zone A. Retire the classic policies for those scopes. Keep classic policies for Copilot Studio virtual connectors until their own rules ship.</td><td>03, 10B</td></tr>
-              <tr><td class="k">Copilot Studio virtual connectors get dedicated governance rules</td><td>Data policies page; new group rules (for example <i>Skills in Copilot Studio</i>)</td><td>Re-map channel, authentication and knowledge controls to the rules; update gate 3 of Scenario C; remove the virtual-connector rows from the classic policy once covered.</td><td>03, 10C</td></tr>
+              <tr><td class="k">Remaining Copilot Studio virtual connectors get dedicated governance rules</td><td>ACP and data-policies pages; new group rules</td><td>Channels, authentication, skills and knowledge already have dedicated settings. Re-map each remaining control as it ships, then remove the matching virtual connector from the classic policy.</td><td>03, 10C</td></tr>
               <tr><td class="k">Copilot Credit pack size, price or the 125% enforcement point changes</td><td>Message center; licensing guide</td><td>Re-run the sizing on sheet 05, re-base allocations and cross-charge rates, FinOps board signs off before the next close.</td><td>05, 11</td></tr>
               <tr><td class="k">The managed-environment licence enforcement date moves</td><td>Licensing page; in-app warnings</td><td>Keep D4. The monthly licence report and the demote list already exist; only the deadline on sheet 00 changes.</td><td>00, 02</td></tr>
               <tr><td class="k">Group rules are added, renamed or get new defaults</td><td>Rules gallery; daily sweep</td><td>Quarterly rule-baseline review. Apply through the Power Platform API or <span class="mono">pac</span> so all regions match; remember a removed rule doesn't undo itself.</td><td>02, 11</td></tr>
-              <tr><td class="k">Data export (preview) or the inventory API changes or is withdrawn</td><td>Monitoring and data export pages</td><td>Lakehouse ingestion isolates reports from the source. Fall back to the admin center Inventory pages and Purview audit (about 24 hours behind).</td><td>06</td></tr>
+              <tr><td class="k">The inventory API schema changes or is withdrawn</td><td>Inventory API and migration pages</td><td>Isolate source-specific mapping in the lakehouse ingestion layer. Fall back to the admin center Inventory pages and Purview audit while the query is repaired.</td><td>06</td></tr>
               <tr><td class="k">Connector endpoint filtering never leaves preview, or is removed</td><td>Endpoint filtering page</td><td>Nothing in Zone R depends on it: APIM allowlists and VNet delegation are the enforcement. Remove the layer-2 filter rows.</td><td>03, 07</td></tr>
-              <tr><td class="k">Microsoft adds an admin switch for the GitHub Copilot harness</td><td>Harness FAQ, checked daily</td><td>Add it as gate 0 of Scenario C and set it per the posture table. Keep the four gates: building still bills credits wherever the harness is allowed.</td><td>10C</td></tr>
+              <tr><td class="k">Microsoft adds an admin switch for the Microsoft Copilot harness</td><td>Harness FAQ, checked daily</td><td>Add it as gate 0 of Scenario C and set it per the posture table. Keep the four gates: building still bills credits wherever the harness is allowed.</td><td>10C</td></tr>
               <tr><td class="k">Conditional Access on agent identities extends beyond Teams</td><td>Agent identities page</td><td>Turn it on for Zone R agents first; bring roadmap phase 3 forward.</td><td>07, 09</td></tr>
               <tr><td class="k">A new Power Platform geo opens, or a geo's rules change</td><td>Regions page</td><td>Update the region-to-geo row on sheet 00 for new environments. Treat relocating an existing environment as a migration project with its own plan.</td><td>00, 02, 07</td></tr>
               <tr><td class="k">Dataverse storage validation or the capacity model changes</td><td>Capacity page; message center</td><td>The storage ladder on the Operations tab is the playbook; re-check which stages apply and whether pay-as-you-go sandboxes stay exempt.</td><td>05, 12</td></tr>
@@ -2015,7 +2015,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <section class="sheet" id="src" data-title="Sources" hidden>
   <div class="sheet-hero">
     <div><p class="eyebrow">References</p><h1>Sources</h1>
-      <p class="sum">Product facts reflect Microsoft documentation and message-center posts available on 9 November 2026. Confirm licensing figures and dates against your agreement before budgeting.</p></div>
+      <p class="sum">Product facts reflect Microsoft documentation and message-center posts available on 18 December 2026. Confirm licensing figures and dates against your agreement before budgeting.</p></div>
   </div>
   <div class="panel">
     <ol class="sources">
@@ -2036,7 +2036,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <li><a href="https://learn.microsoft.com/power-platform/guidance/coe/starter-kit">CoE Starter Kit transition to the admin center</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/en-us/power-platform/guidance/icons">Microsoft Power Platform icons</a> and their terms of use, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview">Harnesses in Copilot Studio</a>, Microsoft Learn</li>
-      <li><a href="https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness">Manage costs for agents powered by the GitHub Copilot harness</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness">Manage costs for agents powered by the Microsoft Copilot harness</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/govern-credit-consumption">Govern Copilot Credit consumption</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/advanced-connector-policies">Advanced connector policies</a> and <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies">programmatic management</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention">Configure data policies for agents</a>, Microsoft Learn</li>
@@ -2052,7 +2052,8 @@ footer p{margin:0 0 4px;max-width:110ch}
       <li><a href="https://learn.microsoft.com/power-platform/admin/regions-overview">Regions</a> and <a href="https://learn.microsoft.com/power-platform/admin/automatic-environment-cleanup">automatic environment cleanup</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/important-changes-coming">Important changes (Test Engine deprecation)</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview">Agent identities and Conditional Access</a>, Microsoft Learn</li>
-      <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness">FAQ for agents powered by the GitHub Copilot harness</a> and <a href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/licensing/authors-access">Copilot Studio authors access</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness">FAQ for agents powered by the Microsoft Copilot harness</a> and <a href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/licensing/authors-access">Copilot Studio authors access</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/power-platform/admin/inventory-api">Power Platform inventory API</a>, <a href="https://learn.microsoft.com/power-platform/admin/inventory-data-availability-differences">data export migration field mapping</a> and <a href="https://learn.microsoft.com/power-platform/admin/self-service-analytics">usage and environment data exports</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering">Connector endpoint filtering (preview)</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/important-changes-coming">Important changes coming: Dataverse for Teams and unmanaged developer environment deprecations</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/governance">Copilot Managed Runtime default governance settings (preview)</a> and <a href="https://learn.microsoft.com/power-platform/admin/default-environment-routing-copilot-managed-runtime">environment routing for Copilot Managed Runtime</a>, Microsoft Learn</li>
@@ -2068,7 +2069,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 </main>
 
 <footer class="wrap">
-  <p>Power Platform Enterprise Blueprint · template rev 3.4 · 9 November 2026. The reference organisation is fictional; replace its parameters with your own.</p>
+  <p>Power Platform Enterprise Blueprint · template rev 3.5 · 18 December 2026. The reference organisation is fictional; replace its parameters with your own.</p>
   <p>Microsoft, Power Platform, Power Apps, Power Automate, Power Pages, Copilot Studio, Dataverse and AI Builder are trademarks of the Microsoft group of companies. Product icons are Microsoft's official icons, used under its terms for architecture documentation. This is not a Microsoft document.</p>
 </footer>
 
