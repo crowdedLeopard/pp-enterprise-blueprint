@@ -1,5 +1,11 @@
 # Changelog
 
+## rev 3.5 · 2026-12-18
+
+**Guidance and deadline update.** Inventory data export ended on 1 December 2026, so the reporting model now uses a scheduled Power Platform inventory API query while supported usage and environment exports continue. Unmanaged developer environment suspension is now described as a warning state, with deletion starting on 15 January 2027 and a 28-day recovery window. Managed environment licensing enforcement is stated precisely as blocking unlicensed users from opening apps.
+
+**Copilot Studio terminology and governance.** Microsoft now calls the former GitHub Copilot harness the Microsoft Copilot harness; the admin-center inventory filter still uses the GitHub Copilot label. Dedicated agent settings for channels, authentication, skills and knowledge are now part of the ACP migration path, while custom connectors, HTTP connectors, endpoint filtering and remaining virtual controls stay in classic data policies.
+
 ## rev 3.4 · 2026-11-09
 
 **New sheet 12, Strategy.** Four tabs: *Line of sight* (each outcome on sheet 00 traced to decisions, controls, measures and sheets, plus how every decision D1–D10 is reversed and at what cost), *If Microsoft changes* (Microsoft's scheduled dates with pre-decided responses, and fourteen platform eventualities with their early signal and owner), *If the organisation changes* (acquisition, divestiture, region changes, funding model, regulation, demand, with the tenant-to-tenant move drawn step by step) and *If something breaks* (credits, storage, regional outage, deletions, restores, admin loss and the refresh workflow itself, with Microsoft's recovery numbers). Sheet 00 gains the strategic intent and principles the sheet aligns to.
