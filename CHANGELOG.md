@@ -1,5 +1,13 @@
 # Changelog
 
+## rev 3.5 · 2026-12-21
+
+**Environment deprecation warning.** Replace the passed November warning date. Clarify the newer Learn timeline for both environment types, including suspension and regional rollout, and flag conflicting earlier Message Center deletion dates for tenant confirmation. [Microsoft Learn](https://learn.microsoft.com/power-platform/important-changes-coming), [MC1515303](https://mc.merill.net/message/MC1515303), [MC1515294](https://mc.merill.net/message/MC1515294)
+
+**Managed Environment licensing.** Correct the February 2027 enforcement row: the documented block applies to opening apps after the final notification, while flow licensing requirements still apply. [Microsoft Learn](https://learn.microsoft.com/power-platform/admin/managed-environment-licensing)
+
+**Governance responses.** Keep mixed mode until all required classic policy controls have replacements. Clarify that disabling tenant-pool draw does not stop linked pay-as-you-go usage, and that agent limits can only be set after some consumption. [Advanced connector policies](https://learn.microsoft.com/power-platform/admin/advanced-connector-policies), [cost controls](https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness), [harness FAQ](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness)
+
 ## rev 3.4 · 2026-11-09
 
 **New sheet 12, Strategy.** Four tabs: *Line of sight* (each outcome on sheet 00 traced to decisions, controls, measures and sheets, plus how every decision D1–D10 is reversed and at what cost), *If Microsoft changes* (Microsoft's scheduled dates with pre-decided responses, and fourteen platform eventualities with their early signal and owner), *If the organisation changes* (acquisition, divestiture, region changes, funding model, regulation, demand, with the tenant-to-tenant move drawn step by step) and *If something breaks* (credits, storage, regional outage, deletions, restores, admin loss and the refresh workflow itself, with Microsoft's recovery numbers). Sheet 00 gains the strategic intent and principles the sheet aligns to.
