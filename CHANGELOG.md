@@ -4,7 +4,7 @@
 
 **Retirements and reporting.** Updated the developer and Dataverse for Teams retirement warning to distinguish the suspension warning state from deletion and its 28-day recovery window. Inventory data export has stopped; usage and environment exports continue for now. Added the scheduled inventory ingestion requirement, authentication options and field-mapping gaps.
 
-**Agents and operations.** Adopted the Microsoft Copilot harness name, retained the admin-centre inventory value and flagged conflicting guidance on harness detection. Clarified authoring access and when agent limits can be set. Corrected the February 2027 app-opening enforcement, alert scope and limits, and the ACP-only migration response. Marked storage validation as upcoming and scoped its exclusions; added the Power Automate disaster recovery prerequisites and rollout caveat.
+**Agents and operations.** Adopted the Microsoft Copilot harness name, retained the admin-centre inventory value and flagged conflicting guidance on harness detection. Clarified authoring access and when agent limits can be set. Corrected the February 2027 app-opening enforcement, alert scope and limits, and the ACP-only migration response. Marked storage validation as upcoming and scoped its exclusions; added the Power Automate disaster recovery prerequisites and rollout caveat. Corrected the response to moved icon and source URLs: the pull request check is offline.
 
 ## rev 3.4 · 2026-11-09
 
