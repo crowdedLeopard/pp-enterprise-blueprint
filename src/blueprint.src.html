@@ -198,7 +198,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <header class="appbar">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#s00" data-sheet="s00"><img src="{{IC:pp}}" alt="Power Platform icon"><span><b>Enterprise Blueprint</b><small>Power Platform target architecture · template rev 3.4</small></span></a>
+      <a class="brand" href="#s00" data-sheet="s00"><img src="{{IC:pp}}" alt="Power Platform icon"><span><b>Enterprise Blueprint</b><small>Power Platform target architecture · template rev 3.5</small></span></a>
       <div class="builton"><span>For</span><svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="12" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="12" width="10" height="10" fill="#00A4EF"/><rect x="12" y="12" width="10" height="10" fill="#FFB900"/></svg><b>Microsoft Power Platform</b></div>
     </div>
     <nav class="tabs" aria-label="Sheets">
@@ -240,9 +240,9 @@ footer p{margin:0 0 4px;max-width:110ch}
 
   <div class="details">
     <div class="panel alert wide">
-      <span class="kicker">Act now · 15 November 2026</span>
+      <span class="kicker">Act now · developer environments</span>
       <h2>Unmanaged developer and Dataverse for Teams environments are retiring</h2>
-      <p>From <b>15 Nov 2026</b> nobody can create an unmanaged developer environment or a Dataverse for Teams environment. Unmanaged developer environments are suspended from <b>15 Dec 2026</b> and deleted from <b>15 Jan 2027</b>. Dataverse for Teams environments keep working until <b>15 Sep 2027</b>, are then suspended, and are decommissioned on <b>30 Oct 2027</b> unless upgraded to Dataverse. Developer environments created by routing are managed and unaffected, and each user can hold one managed developer environment. List both types now (Manage › Environments, filter by type and last activity), convert or move what's still needed, and let the rest expire. Sheet 12 keeps the dates.</p>
+      <p>Microsoft Learn says creation of unmanaged developer and Dataverse for Teams environments ended from <b>15 Nov 2026</b>. Unmanaged developer environments are marked suspended from <b>15 Dec 2026</b>; deletion starts <b>15 Jan 2027</b>. Dataverse for Teams environments are marked suspended from <b>15 Sep 2027</b>; deletion starts <b>30 Oct 2027</b> unless upgraded. Learn describes suspension as a warning state in which environments keep working, with 28 days to recover after deletion. Each phase rolls out by region over several weeks. List both types now, convert or move what's still needed, and check the conflicting message-centre dates on sheet 12.</p>
     </div>
 
     <div class="panel alert wide">
@@ -325,11 +325,11 @@ footer p{margin:0 0 4px;max-width:110ch}
         <div class="decision"><span class="id">D1 · TENANT SHAPE</span><p>One global tenant. Environment groups are cut by <b>tier × region</b> to mirror the operating regions.</p></div>
         <div class="decision"><span class="id">D2 · DEFAULT ENV</span><p>The default environment becomes <b>Personal Productivity</b>: core Microsoft 365 and non-blockable connectors only, routing on, Share with Everyone off.</p></div>
         <div class="decision"><span class="id">D3 · DATA ZONES</span><p>Three zones: <span class="tag tg">G</span> personal, <span class="tag ta">A</span> business, <span class="tag tr">R</span> restricted; every environment group belongs to exactly one zone. Allowlisting starts in Zone R.</p></div>
-        <div class="decision"><span class="id">D4 · MANAGED</span><p>Every environment except the default is <b>managed</b>, so group rules hold the settings. Dataverse for Teams environments are upgraded to Dataverse or left to expire (30 Oct 2027). The trade-off: users of managed environments need premium licences, enforced from Feb 2027.</p></div>
+        <div class="decision"><span class="id">D4 · MANAGED</span><p>Every environment except the default is <b>managed</b>, so group rules hold the settings. Dataverse for Teams environments are upgraded to Dataverse or left to expire (deletion starts 30 Oct 2027 according to Learn; confirm in your tenant). The trade-off: users of managed environments need premium licences, enforced from Feb 2027.</p></div>
         <div class="decision"><span class="id">D5 · RELEASE</span><p>Production accepts <b>managed solutions only</b>, deployed by Pipelines as a service principal. Zone R uses pro-dev CI/CD.</p></div>
         <div class="decision"><span class="id">D6 · PAYING</span><p>A prepaid baseline is pooled and allocated per environment. Growth runs on <b>pay-as-you-go</b> through one billing policy per region × cost owner.</p></div>
         <div class="decision"><span class="id">D7 · AI CREDITS</span><p>AI Builder credits ended on <b>1 Nov 2026</b> for new and renewed licences; existing ones run to contract end. Plan Copilot Credits for every AI Builder use.</p></div>
-        <div class="decision"><span class="id">D8 · TELEMETRY</span><p>Native inventory and data export feed a <b>Fabric governance lakehouse</b>. The CoE Starter Kit is not the base for new build.</p></div>
+        <div class="decision"><span class="id">D8 · TELEMETRY</span><p>Scheduled inventory queries and usage data feed a <b>Fabric governance lakehouse</b>. The CoE Starter Kit is not the base for new build.</p></div>
         <div class="decision"><span class="id">D9 · AGENTS</span><p>Agents are identities: new ones get an <b>Entra Agent ID</b>. Add quarterly access reviews and zone-specific connector rules.</p></div>
         <div class="decision"><span class="id">D10 · PEOPLE</span><p>A global Platform CoE, regional hubs and BU champions. Three maker tiers with <b>promotion triggers read from inventory</b>.</p></div>
       </div>
@@ -598,7 +598,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     <div class="panel">
       <h2>Creation &amp; clean-up</h2>
       <ul>
-        <li><b>Creation is restricted.</b> Only admins create production, sandbox and trial environments. Developer environments come only through routing, which creates managed ones, one per user; unmanaged developer environments can't be created after 15 Nov 2026 and are deleted from 15 Jan 2027. Everything else goes through an intake form.</li>
+        <li><b>Creation is restricted.</b> Only admins create production, sandbox and trial environments. Developer environments come only through routing, which creates managed ones, one per user; Learn says unmanaged developer environment deletion starts 15 Jan 2027. Confirm the conflicting dates in your tenant (sheet 12). Everything else goes through an intake form.</li>
         <li><b>Copilot Managed Runtime routing is always on (preview).</b> Microsoft enables routing for Copilot Managed Runtime in every tenant and keeps a Microsoft-managed default environment group for it; neither can be removed. Because this blueprint routes only the licensed-maker security groups, makers outside them can't build Copilot Managed Runtime apps until you add them or create an <i>Everyone</i> rule, which must be last in priority. The Copilot Studio app-creation path itself can be turned off or scoped to security groups in the Microsoft 365 admin center (<i>Set up app creation spaces</i>).</li>
         <li><b>Licence auto-claim is on.</b> A user who opens a premium or managed-environment app gets a Power Apps licence, if one is free in the pool. Keep headroom in the pool, because unlicensed users are blocked in managed environments from February 2027.</li>
         <li><b>The default environment gets cleaned out.</b> Shared multi-maker assets move to shared dev, then production. Single-maker assets move to the owner's dev environment. Anything unused for 90 days goes to quarantine after the owner is told.</li>
@@ -859,7 +859,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <section class="sheet" id="s06" data-title="Reporting" hidden>
   <div class="sheet-hero">
     <div><p class="eyebrow">Sheet 06 · Reporting &amp; control</p><h1>Telemetry to action</h1>
-      <p class="sum">Native sources land daily in a Fabric governance lakehouse, joined to the Entra org chart and the cost-centre hierarchy. One semantic model serves four audiences at four cadences, and every report links to an action, so the loop closes.</p></div>
+      <p class="sum">Ingest native sources daily into a Fabric governance lakehouse, joined to the Entra org chart and the cost-centre hierarchy. One semantic model serves four audiences at four cadences, and every report links to an action, so the loop closes.</p></div>
     <div><span class="prod-label">Products on this sheet</span><div class="chips">
       <span class="pchip"><img src="{{IC:pp}}" alt="">Inventory</span><span class="pchip"><img src="{{IC:auto}}" alt="">Governance flows</span></div></div>
   </div>
@@ -913,7 +913,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <text class="s-m s-ca" x="600" y="438" text-anchor="middle">Changes land in the tenant and appear in the next day's telemetry</text>
 </svg>
     </div>
-    <figcaption><b>The silver layer is where the value is.</b> Raw Power Platform data knows environments and users, not regions, BUs or cost centres. Joining it to Entra org data and the cost-centre hierarchy lets each region see only its own estate through row-level security. The Inventory API needs a delegated admin account, because it doesn't accept service principals or managed identities. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
+    <figcaption><b>The silver layer is where the value is.</b> Raw Power Platform data knows environments and users, not regions, BUs or cost centres. Joining it to Entra org data and the cost-centre hierarchy lets each region see only its own estate through row-level security. Schedule inventory ingestion: the Inventory API needs delegated user authentication, while direct Azure Resource Graph queries support service principals and managed identities. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
   </figure>
   <div class="details">
     <div class="panel wide">
@@ -934,6 +934,7 @@ footer p{margin:0 0 4px;max-width:110ch}
         </tbody>
       </table>
     </div>
+    <div class="panel note wide"><span class="kicker">Inventory export</span><p>Microsoft says inventory data export stops after 1 Dec 2026; usage and environment exports continue for now. Confirm the notification in your tenant. The Inventory API does not export to your storage automatically: schedule queries and write the results to storage. Review the field mapping before migration: sharing counts, solution associations and data policy evaluations have no direct API equivalents. Find other sources for affected KPIs.</p></div>
     <div class="panel note wide"><span class="kicker">CoE Starter Kit</span><p>Microsoft states the kit is no longer actively maintained: issues aren't reviewed, its last release was February 2026, and the repository was archived in July 2026. Its core scenarios now live in the admin center's Inventory, Usage, Monitor and Actions pages. If the kit is already installed, keep it only until the lakehouse covers the same KPIs.</p></div>
   </div>
 </section>
@@ -1092,7 +1093,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <p class="sum">Four steps, starting with the deadline that has passed (AI Builder, 1 Nov 2026) and the one that can't move (February 2027). Each phase leaves the tenant safer than it found it, so the programme can pause between phases without leaving gaps.</p></div>
   </div>
   <div class="details">
-    <div class="panel phase now"><span class="kicker" style="color:var(--r)">Now · AI Builder window closed; Feb 2027 next</span><h2>Stop the bleeding</h2><ul><li>Inventory AI Builder use; plan Copilot Credits for when existing credits end</li><li>Run the managed-environment licence report; budget before Feb 2027</li><li>Baseline Power Platform Inventory; set up data export (preview)</li><li>Rename and lock down the default environment</li><li>Run cross-tenant isolation reports (preview) to draft the allowlist</li><li>List unmanaged developer and Dataverse for Teams environments; convert, move or let them expire (dates on sheet 12)</li><li>Review the Microsoft-managed Copilot Managed Runtime group and its app-creation switches</li></ul></div>
+    <div class="panel phase now"><span class="kicker" style="color:var(--r)">Now · AI Builder window closed; Feb 2027 next</span><h2>Stop the bleeding</h2><ul><li>Inventory AI Builder use; plan Copilot Credits for when existing credits end</li><li>Run the managed-environment licence report; budget before Feb 2027</li><li>Baseline Power Platform Inventory; schedule inventory ingestion and review export retirement (sheet 06)</li><li>Rename and lock down the default environment</li><li>Run cross-tenant isolation reports (preview) to draft the allowlist</li><li>List unmanaged developer and Dataverse for Teams environments; convert, move or let them expire (dates on sheet 12)</li><li>Review the Microsoft-managed Copilot Managed Runtime group and its app-creation switches</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 1 · 0–90 days</span><h2>Foundation</h2><ul><li>Create the 26 environment groups and apply six rule baselines by script</li><li>Environment routing for one pilot region, the one with the most active makers</li><li>Billing policies and Azure subscriptions per region, each with a budget</li><li>Pipelines host per geo; deployment service principals</li><li>Enforce tenant isolation with a partner allowlist</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 2 · 3–6 months</span><h2>Scale</h2><ul><li>Routing in every region</li><li>AI lab environment groups per region for agent exploration (sheet 10)</li><li>Default environment clean-out by the migration rules</li><li>ACP in mixed mode on Zone R groups</li><li>Governance lakehouse and Power BI app live; chargeback in the monthly close</li><li>Tier promotion triggers automated</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 3 · 6–12 months</span><h2>Optimise</h2><ul><li>ACP extended to Zone A</li><li>Agent access reviews and Conditional Access (Agent 365 licence; CA enforced in Teams only today)</li><li>Playwright test automation standard for Tier 3</li><li>Unit-cost FinOps targets per region</li><li>Retire any CoE Starter Kit components that remain</li></ul></div>
@@ -1100,7 +1101,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <li>Confirm the tenant home geo, and whether any region needs its own personal-productivity environment.</li>
       <li>Sovereign-cloud jurisdictions (for example China): a separate tenant, or no Power Platform there.</li>
       <li>Confirm that central licence funding with chargeback (sheet 05) survives each region's budget review.</li>
-      <li>Dataverse for Teams environments still in use: upgrade to Dataverse (needs capacity and licences) before 15 Sep 2027, or let them expire on 30 Oct 2027.</li>
+      <li>Dataverse for Teams environments still in use: upgrade to Dataverse (needs capacity and licences) before 15 Sep 2027, or let them expire. Confirm the conflicting deletion dates in your tenant (sheet 12).</li>
       <li>Which eventualities on sheet 12 get a funded contingency this year, for example self-service disaster recovery for Zone R production.</li>
       <li>How fast to move Zone A from classic data policies to ACP once Zone R is stable.</li></ul></div>
   </div>
@@ -1619,8 +1620,8 @@ footer p{margin:0 0 4px;max-width:110ch}
           <li>Every number shows its source and its as-of date, because most sources lag by up to a day.</li>
           <li>Every report names the action it drives and who owns that action.</li></ul></div>
         <div class="panel note"><span class="kicker">Watch out for</span><h2>Common traps</h2><ul>
-          <li><b>Data export is in preview</b> and covers apps and flows only. Use the Inventory API for agents.</li>
-          <li><b>The Inventory API needs a delegated admin account.</b> Plan how the scheduled job signs in.</li>
+          <li><b>Inventory data export is ending.</b> Usage and environment exports continue for now. Schedule inventory ingestion and check the schema gaps on sheet 06.</li>
+          <li><b>The Inventory API needs delegated user authentication.</b> Direct Azure Resource Graph queries also support service principals and managed identities.</li>
           <li><b>Licence reports use 30-day windows.</b> Don't compare them directly with calendar-month cost.</li></ul></div>
       </div>
     </div>
@@ -1838,14 +1839,15 @@ footer p{margin:0 0 4px;max-width:110ch}
           <table class="rt">
             <thead><tr><th>Date</th><th>What happens</th><th>Pre-decided response</th><th>Owner</th></tr></thead>
             <tbody>
-              <tr><td class="k">15 Nov 2026</td><td>No new unmanaged developer environments and no new Dataverse for Teams environments can be created.</td><td>Already covered: developer environments come only through routing (managed). Nothing to do beyond the inventory below.</td><td>Platform CoE</td></tr>
-              <tr><td class="k">15 Dec 2026</td><td>Existing unmanaged developer environments are suspended; deleted from 15 Jan 2027.</td><td>List them (type Developer, Managed = No). Convert the ones with licensed makers to managed, export solutions from the rest, then let them go.</td><td>Regional hubs</td></tr>
+              <tr><td class="k">15 Nov 2026</td><td>Creation of unmanaged developer and Dataverse for Teams environments ends from this date.</td><td>Already covered: developer environments come only through routing (managed). Nothing to do beyond the inventory below.</td><td>Platform CoE</td></tr>
+              <tr><td class="k">15 Dec 2026</td><td>Learn says unmanaged developer environments are marked suspended from this date; deletion starts 15 Jan 2027. See the conflicting message-centre post below.</td><td>List them (type Developer, Managed = No). Convert the ones with licensed makers to managed, export solutions from the rest, then let them go.</td><td>Regional hubs</td></tr>
               <tr><td class="k">Feb 2027</td><td>Unlicensed users can't open apps or flows in managed environments.</td><td>Run the <i>Users requiring licenses in Managed Environments</i> report monthly from now; keep auto-claim headroom; keep a demote list for environments that can't be licensed in time.</td><td>FinOps office</td></tr>
-              <tr><td class="k">15 Sep 2027</td><td>Dataverse for Teams environments not upgraded to Dataverse are suspended; decommissioned on 30 Oct 2027.</td><td>Inventory by last activity. Upgrade the ones still used (needs free Dataverse capacity equal to their size, and licences). Let the rest expire. Existing 2 GB limits and enforcement stay until then.</td><td>Regional hubs</td></tr>
+              <tr><td class="k">15 Sep 2027</td><td>Learn says Dataverse for Teams environments not upgraded to Dataverse are marked suspended from this date; deletion starts 30 Oct 2027. See the conflicting message-centre post below.</td><td>Inventory by last activity. Upgrade the ones still used (needs free Dataverse capacity equal to their size, and licences). Let the rest expire. Existing 2 GB limits and enforcement stay until then.</td><td>Regional hubs</td></tr>
               <tr><td class="k">Contract end</td><td>Existing AI Builder credits stop; AI Builder features draw Copilot Credits.</td><td>Allocation planned per environment on sheet 05; auto-renew off on AI Builder add-ons.</td><td>FinOps office</td></tr>
             </tbody>
           </table>
         </div>
+        <div class="panel note wide"><span class="kicker">Confirm in your tenant</span><p>Microsoft Learn describes suspension as a warning, followed by deletion and a 28-day recovery period. The older message-centre posts <a href="https://mc.merill.net/message/MC1515303">MC1515303</a> and <a href="https://mc.merill.net/message/MC1515294">MC1515294</a> instead describe recoverable deletion beginning on the suspension dates. Check tenant notifications and prioritise affected environments now; do not assume they remain accessible.</p></div>
         <div class="panel wide">
           <h2>If Microsoft changes the platform</h2>
           <table class="rt">
@@ -1856,7 +1858,7 @@ footer p{margin:0 0 4px;max-width:110ch}
               <tr><td class="k">Copilot Credit pack size, price or the 125% enforcement point changes</td><td>Message center; licensing guide</td><td>Re-run the sizing on sheet 05, re-base allocations and cross-charge rates, FinOps board signs off before the next close.</td><td>05, 11</td></tr>
               <tr><td class="k">The managed-environment licence enforcement date moves</td><td>Licensing page; in-app warnings</td><td>Keep D4. The monthly licence report and the demote list already exist; only the deadline on sheet 00 changes.</td><td>00, 02</td></tr>
               <tr><td class="k">Group rules are added, renamed or get new defaults</td><td>Rules gallery; daily sweep</td><td>Quarterly rule-baseline review. Apply through the Power Platform API or <span class="mono">pac</span> so all regions match; remember a removed rule doesn't undo itself.</td><td>02, 11</td></tr>
-              <tr><td class="k">Data export (preview) or the inventory API changes or is withdrawn</td><td>Monitoring and data export pages</td><td>Lakehouse ingestion isolates reports from the source. Fall back to the admin center Inventory pages and Purview audit (about 24 hours behind).</td><td>06</td></tr>
+              <tr><td class="k">Inventory export stops; other data export or the inventory API changes</td><td>Microsoft's retirement notice; monitoring and data export pages</td><td>Schedule inventory queries and check schema gaps (sheet 06). If other sources change, adapt ingestion and use the admin center Inventory pages and Purview audit as a fallback.</td><td>06</td></tr>
               <tr><td class="k">Connector endpoint filtering never leaves preview, or is removed</td><td>Endpoint filtering page</td><td>Nothing in Zone R depends on it: APIM allowlists and VNet delegation are the enforcement. Remove the layer-2 filter rows.</td><td>03, 07</td></tr>
               <tr><td class="k">Microsoft adds an admin switch for the GitHub Copilot harness</td><td>Harness FAQ, checked daily</td><td>Add it as gate 0 of Scenario C and set it per the posture table. Keep the four gates: building still bills credits wherever the harness is allowed.</td><td>10C</td></tr>
               <tr><td class="k">Conditional Access on agent identities extends beyond Teams</td><td>Agent identities page</td><td>Turn it on for Zone R agents first; bring roadmap phase 3 forward.</td><td>07, 09</td></tr>
@@ -2015,7 +2017,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <section class="sheet" id="src" data-title="Sources" hidden>
   <div class="sheet-hero">
     <div><p class="eyebrow">References</p><h1>Sources</h1>
-      <p class="sum">Product facts reflect Microsoft documentation and message-center posts available on 9 November 2026. Confirm licensing figures and dates against your agreement before budgeting.</p></div>
+      <p class="sum">Environment retirement and inventory export sources were reviewed on 28 December 2026; other product facts reflect Microsoft documentation and message-centre posts available on 9 November 2026. Confirm licensing figures and dates against your agreement before budgeting.</p></div>
   </div>
   <div class="panel">
     <ol class="sources">
@@ -2054,7 +2056,8 @@ footer p{margin:0 0 4px;max-width:110ch}
       <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview">Agent identities and Conditional Access</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness">FAQ for agents powered by the GitHub Copilot harness</a> and <a href="https://learn.microsoft.com/troubleshoot/power-platform/copilot-studio/licensing/authors-access">Copilot Studio authors access</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering">Connector endpoint filtering (preview)</a>, Microsoft Learn</li>
-      <li><a href="https://learn.microsoft.com/power-platform/important-changes-coming">Important changes coming: Dataverse for Teams and unmanaged developer environment deprecations</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/power-platform/important-changes-coming">Important changes coming: Dataverse for Teams and unmanaged developer environment deprecations</a>, Microsoft Learn (updated 14 Dec 2026); <a href="https://mc.merill.net/message/MC1515303">MC1515303</a> and <a href="https://mc.merill.net/message/MC1515294">MC1515294</a> (updated 20 Nov 2026), conflicting message-centre posts</li>
+      <li><a href="https://learn.microsoft.com/power-platform/admin/inventory-data-availability-differences">Inventory export migration and field gaps</a> and <a href="https://learn.microsoft.com/power-platform/admin/inventory-api">Inventory API authentication</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/governance">Copilot Managed Runtime default governance settings (preview)</a> and <a href="https://learn.microsoft.com/power-platform/admin/default-environment-routing-copilot-managed-runtime">environment routing for Copilot Managed Runtime</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/microsoft-365/admin/manage/apps/">Copilot Managed Runtime overview for admins: app-creation paths and switches</a>, Microsoft Learn</li>
       <li><a href="https://learn.microsoft.com/power-platform/admin/move-environment-tenant">Tenant-to-tenant migrations</a>, Microsoft Learn</li>
@@ -2068,7 +2071,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 </main>
 
 <footer class="wrap">
-  <p>Power Platform Enterprise Blueprint · template rev 3.4 · 9 November 2026. The reference organisation is fictional; replace its parameters with your own.</p>
+  <p>Power Platform Enterprise Blueprint · template rev 3.5 · 28 December 2026. The reference organisation is fictional; replace its parameters with your own.</p>
   <p>Microsoft, Power Platform, Power Apps, Power Automate, Power Pages, Copilot Studio, Dataverse and AI Builder are trademarks of the Microsoft group of companies. Product icons are Microsoft's official icons, used under its terms for architecture documentation. This is not a Microsoft document.</p>
 </footer>
 
