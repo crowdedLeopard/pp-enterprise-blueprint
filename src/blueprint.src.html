@@ -645,7 +645,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <rect class="s-r" x="270" y="260" width="480" height="86" rx="10"/>
 <text class="s-h" x="286" y="282">3 · Advanced connector policy (ACP): allowlist</text>
 <text class="s-c" x="286" y="300">SCOPE: ZONE R GROUPS FIRST, THEN ZONE A</text>
-<text class="s-m" x="286" y="318">Default-deny; control by action and trigger; covers MCP servers</text>
+<text class="s-m" x="286" y="318">Certified actions and triggers; MCP server-level blocking</text>
 <text class="s-m" x="286" y="334">Certified only; custom, HTTP and agent virtual connectors stay on layer 2</text>
 <path class="s-ln" d="M750,83 H780 M750,193 H780 M750,303 H780 M780,83 V303"/>
 <line class="s-ln" x1="780" y1="193" x2="816" y2="193" marker-end="url(#m3)"/>
@@ -686,7 +686,7 @@ footer p{margin:0 0 4px;max-width:110ch}
           <tr><td class="k">SAP ERP</td><td>Blocked</td><td>Business via gateway cluster</td><td>Allow named actions only</td></tr>
           <tr><td class="k">Enterprise SaaS: ServiceNow, Salesforce, Workday</td><td>Blocked</td><td>Business</td><td>Case-by-case allow</td></tr>
           <tr><td class="k">Azure OpenAI and AI services</td><td>Blocked</td><td>Business; deployments approved at intake</td><td>Allow; endpoints approved at intake</td></tr>
-          <tr><td class="k">MCP servers (agent tools)</td><td>Blocked</td><td>Blocked by default; exception</td><td>Allow per named server</td></tr>
+          <tr><td class="k">MCP servers (agent tools)</td><td>Block unapproved servers</td><td>Block unapproved servers; exceptions reviewed</td><td>Block unapproved servers individually</td></tr>
           <tr><td class="k">Consumer social, personal mail &amp; storage</td><td>Blocked</td><td>Blocked</td><td>Not on allowlist</td></tr>
           <tr><td class="k">Desktop flow modules (RPA)</td><td>Blocked (modules must be classified explicitly)</td><td>Approved module list</td><td>Layer 2: approved modules classified explicitly</td></tr>
           <tr><td class="k">Copilot Studio channels, authentication, knowledge (virtual connectors)</td><td>Teams and Microsoft 365 channels only; authentication required</td><td>Adds SharePoint channel; public websites blocked</td><td>Layer 2 policy; public websites and Bing search off</td></tr>
@@ -696,7 +696,7 @@ footer p{margin:0 0 4px;max-width:110ch}
     </div>
     <div class="panel note wide">
       <span class="kicker">Status check</span>
-      <p>Microsoft Learn documents ACP as generally available per workload once design-time enforcement reaches that maker portal (Power Automate, then Copilot Studio, then Power Apps). Until then it is enforced at runtime only for that workload. Start in mixed mode (the default). Don't switch Zone R to ACP-only while custom, HTTP, desktop-flow and Copilot Studio virtual-connector controls still live in the classic layer 2 policy. Endpoint filtering is still in preview and doesn't evaluate values held in environment variables.</p>
+      <p>Microsoft Learn documents ACP as generally available per workload once design-time enforcement reaches that maker portal (Power Automate, then Copilot Studio, then Power Apps). Until then it is enforced at runtime only for that workload. Start in mixed mode (the default). Don't switch Zone R to ACP-only while custom, HTTP, desktop-flow and Copilot Studio virtual-connector controls still live in the classic layer 2 policy. Dedicated agent settings cover channels and authentication (preview), skills and knowledge sources (preview), separately from ACP. In mixed mode, both channel and authentication settings and their classic virtual connectors apply. Endpoint filtering is still in preview and doesn't evaluate values held in environment variables.</p>
     </div>
   </div>
 </section>
@@ -834,7 +834,8 @@ footer p{margin:0 0 4px;max-width:110ch}
     <figcaption><b>Rule of thumb:</b> pay for the predictable baseline with prepaid packs and licences, run anything new, spiky or experimental on pay-as-you-go until its pattern is known, then move the baseline back to prepaid at the next true-up. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
   </figure>
   <div class="details">
-    <div class="panel note wide"><span class="kicker">Pay-as-you-go caveat</span><p>Linking an environment to a billing policy changes what it can use: Process licences, the unattended RPA add-on, app passes and Power Pages capacity are ignored there. Keep RPA and app-pass workloads in environments without a billing policy.</p></div>
+    <div class="panel note wide"><span class="kicker">Pay-as-you-go caveat</span><p>Linking an environment to a billing policy changes what it can use: Process licences, the unattended RPA add-on, app passes and Power Pages capacity are ignored there. Keep RPA and app-pass workloads in environments without a billing policy. For a premium app launch, an enabled auto-claim policy assigns an available eligible Power Apps licence before pay-as-you-go billing is considered.</p></div>
+    <div class="panel note wide"><span class="kicker">Coordinate cost controls</span><p>A Microsoft 365 admin center resource-based spending policy takes precedence for the agents or environments it covers; Power Platform allocations and linked billing plans no longer apply to that scope. Microsoft advises against moving resources that use AI Builder to these policies, which don't cover its features or credits. Agree any change with the Microsoft 365 admin before applying it.</p></div>
     <div class="panel wide">
       <h2>Meters, who pays, what to watch</h2>
       <table class="rt">
@@ -913,7 +914,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <text class="s-m s-ca" x="600" y="438" text-anchor="middle">Changes land in the tenant and appear in the next day's telemetry</text>
 </svg>
     </div>
-    <figcaption><b>The silver layer is where the value is.</b> Raw Power Platform data knows environments and users, not regions, BUs or cost centres. Joining it to Entra org data and the cost-centre hierarchy lets each region see only its own estate through row-level security. The Inventory API needs a delegated admin account, because it doesn't accept service principals or managed identities. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
+    <figcaption><b>The silver layer is where the value is.</b> Raw Power Platform data knows environments and users, not regions, BUs or cost centres. Joining it to Entra org data and the cost-centre hierarchy lets each region see only its own estate through row-level security. The Inventory API needs a delegated admin account. Azure Resource Graph also supports app-only inventory queries; verify access and coverage before using it instead. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
   </figure>
   <div class="details">
     <div class="panel wide">
@@ -923,7 +924,7 @@ footer p{margin:0 0 4px;max-width:110ch}
         <tbody>
           <tr><td class="k">Governance coverage</td><td>Environments managed and in a group, excluding the default environment, 30-day trials and Dataverse for Teams environments awaiting upgrade or expiry</td><td>100%</td><td>Weekly</td><td>Platform CoE</td></tr>
           <tr><td class="k">Default env hygiene</td><td>Apps in the default env shared with more than 20 people</td><td>0</td><td>Weekly</td><td>Regional hubs</td></tr>
-          <tr><td class="k">Orphaned assets</td><td>Apps, flows and agents whose owner has left</td><td>&lt; 1%, fixed within 30 days</td><td>Weekly</td><td>Regional hubs</td></tr>
+          <tr><td class="k">Orphaned assets</td><td>Apps, flows and agents whose accountable owner has left, checked against the ownership register. Inventory has no owner for model-driven apps and shows the creator, not necessarily the current owner, for cloud and agent flows.</td><td>&lt; 1%, fixed within 30 days</td><td>Weekly</td><td>Regional hubs</td></tr>
           <tr><td class="k">Production ALM compliance</td><td>Production envs holding only managed solutions</td><td>100%</td><td>Weekly</td><td>Platform CoE</td></tr>
           <tr><td class="k">Zone R exceptions</td><td>Open connector exceptions, each with an expiry date</td><td>&lt; 10 open, none expired</td><td>Monthly</td><td>Cyber Defense Center</td></tr>
           <tr><td class="k">Licence utilisation</td><td>Assigned premium licences used in the last 30 days</td><td>&gt; 85%</td><td>Monthly</td><td>FinOps office</td></tr>
@@ -1092,7 +1093,7 @@ footer p{margin:0 0 4px;max-width:110ch}
       <p class="sum">Four steps, starting with the deadline that has passed (AI Builder, 1 Nov 2026) and the one that can't move (February 2027). Each phase leaves the tenant safer than it found it, so the programme can pause between phases without leaving gaps.</p></div>
   </div>
   <div class="details">
-    <div class="panel phase now"><span class="kicker" style="color:var(--r)">Now · AI Builder window closed; Feb 2027 next</span><h2>Stop the bleeding</h2><ul><li>Inventory AI Builder use; plan Copilot Credits for when existing credits end</li><li>Run the managed-environment licence report; budget before Feb 2027</li><li>Baseline Power Platform Inventory; set up data export (preview)</li><li>Rename and lock down the default environment</li><li>Run cross-tenant isolation reports (preview) to draft the allowlist</li><li>List unmanaged developer and Dataverse for Teams environments; convert, move or let them expire (dates on sheet 12)</li><li>Review the Microsoft-managed Copilot Managed Runtime group and its app-creation switches</li></ul></div>
+    <div class="panel phase now"><span class="kicker" style="color:var(--r)">Now · AI Builder window closed; Feb 2027 next</span><h2>Stop the bleeding</h2><ul><li>Inventory AI Builder use; plan Copilot Credits for when existing credits end</li><li>Run the managed-environment licence report; budget before Feb 2027</li><li>Baseline Power Platform Inventory; schedule inventory extracts and review usage data export (preview)</li><li>Rename and lock down the default environment</li><li>Run cross-tenant isolation reports (preview) to draft the allowlist</li><li>List unmanaged developer and Dataverse for Teams environments; convert, move or let them expire (dates on sheet 12)</li><li>Review the Microsoft-managed Copilot Managed Runtime group and its app-creation switches</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 1 · 0–90 days</span><h2>Foundation</h2><ul><li>Create the 26 environment groups and apply six rule baselines by script</li><li>Environment routing for one pilot region, the one with the most active makers</li><li>Billing policies and Azure subscriptions per region, each with a budget</li><li>Pipelines host per geo; deployment service principals</li><li>Enforce tenant isolation with a partner allowlist</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 2 · 3–6 months</span><h2>Scale</h2><ul><li>Routing in every region</li><li>AI lab environment groups per region for agent exploration (sheet 10)</li><li>Default environment clean-out by the migration rules</li><li>ACP in mixed mode on Zone R groups</li><li>Governance lakehouse and Power BI app live; chargeback in the monthly close</li><li>Tier promotion triggers automated</li></ul></div>
     <div class="panel phase"><span class="kicker">Phase 3 · 6–12 months</span><h2>Optimise</h2><ul><li>ACP extended to Zone A</li><li>Agent access reviews and Conditional Access (Agent 365 licence; CA enforced in Teams only today)</li><li>Playwright test automation standard for Tier 3</li><li>Unit-cost FinOps targets per region</li><li>Retire any CoE Starter Kit components that remain</li></ul></div>
@@ -1196,6 +1197,7 @@ footer p{margin:0 0 4px;max-width:110ch}
             <li><b>An allocation alone isn't a boundary.</b> If the environment can still draw from the tenant pool or has a billing policy, it keeps spending.</li>
             <li><b>Azure budgets alert but don't stop usage.</b> Where a workload needs a hard stop, add an agent monthly limit with <i>Stop usage</i>, with a margin: it isn't applied instantly and doesn't stop the agent flows the agent calls.</li>
             <li><b>Prepaid credits are shared with Microsoft 365.</b> Credits allocated to Power Platform environments reduce what Copilot Cowork and Work IQ can use. Agree the split with the Microsoft 365 admin.</li>
+            <li><b>Microsoft 365 spending policies take precedence.</b> Check for resource-based policies before relying on Power Platform allocations or billing plans; don't move AI Builder workloads to those policies (sheet 05).</li>
             <li><b>Reports lag.</b> Copilot Studio consumption data is aggregated daily and can be delayed, and Azure costs take up to 24 hours. Close the month from exported data, not dashboards.</li>
           </ul>
         </div>
@@ -1274,7 +1276,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <rect class="s-band" x="10" y="380" width="1180" height="78" rx="12"/>
 <text class="s-c" x="24" y="400">OUTSIDE THE ALLOWLIST POLICY</text>
 <text class="s-m" x="24" y="422">Custom and HTTP connectors aren't covered by advanced connector policies yet. Keep a classic data policy on every group, with endpoint filtering to your API gateway.</text>
-<text class="s-m" x="24" y="442">MCP servers can only be allowed or blocked as a whole server, not tool by tool.</text>
+<text class="s-m" x="24" y="442">ACP can block whole MCP servers, not individual tools.</text>
 </svg>
         </div>
         <figcaption><b>You can't grant a connector to a person. You grant a person access to an environment.</b> Connector policies apply to environments, so each connector pack lives in its own environment group, and an access package controls who can work there. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
@@ -1298,7 +1300,7 @@ footer p{margin:0 0 4px;max-width:110ch}
             <li><b>Everyone in an environment gets all of its connectors.</b> Don't mix audiences in one environment.</li>
             <li><b>Policies stick.</b> Each environment has one effective connector policy. If you move an environment out of a group or remove the group rule, the last policy stays in place until you remove it on the environment.</li>
             <li><b>New connectors are blocked by default.</b> Publish a request path so makers aren't stuck.</li>
-            <li><b>Custom, HTTP and MCP:</b> keep the classic data policy for custom and HTTP connectors. MCP servers can only be allowed or blocked whole.</li>
+            <li><b>Custom, HTTP and MCP:</b> keep the classic data policy for custom and HTTP connectors. ACP can block whole MCP servers, not individual tools.</li>
           </ul>
         </div>
         <div class="panel wide"><span class="kicker">Sources</span><p><a href="https://learn.microsoft.com/power-platform/admin/advanced-connector-policies">Advanced connector policies</a> · <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies">Manage advanced connector policies programmatically</a> · <a href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/sec-gov-phase3">Secure your Copilot Studio projects</a></p></div>
@@ -1382,8 +1384,8 @@ footer p{margin:0 0 4px;max-width:110ch}
             <li><b>Set the add-on capacity assignment tenant setting</b> to "Only specific admins". Control who can author with environment security groups and Dataverse security roles (Environment Maker or a custom role). The <i>Copilot Studio authors</i> setting only identifies pay-as-you-go authors; it doesn't block anyone from the harness.</li>
             <li><b>Publish the rule <i>Cost controls – Draw from tenant credit pool</i> = off</b> on Zone G and AI lab groups, and don't link a billing policy to them.</li>
             <li><b>Create AI lab groups per region.</b> Allocate credits, then bind each environment to a security group and an access package.</li>
-            <li><b>Tighten what lab agents can reach.</b> In the classic data policy, block <i>Knowledge source with public websites and data</i> and unneeded channel connectors, and turn off Bing search on the environment. Use the group rules <i>Knowledge sources for agents</i> and <i>Skills in Copilot Studio</i>. In ACP, allow MCP servers by name only in Zone R.</li>
-            <li><b>Automate daily:</b> find agents with harness = GitHub Copilot in inventory, apply your development limit with Stop usage, and notify the owner. Block or quarantine agents that breach policy. Admin center has no tenant-wide default agent limit, and the inventory API needs a delegated admin account.</li>
+            <li><b>Tighten what lab agents can reach.</b> In the classic data policy, block <i>Knowledge source with public websites and data</i> and unneeded channel connectors, and turn off Bing search on the environment. Use the group rules <i>Knowledge sources for agents</i> and <i>Skills in Copilot Studio</i>. In ACP, block unapproved MCP servers individually.</li>
+            <li><b>Automate daily:</b> find harness agents in inventory, apply your development limit with Stop usage when eligible, and notify the owner. Block or quarantine agents that breach policy. Admin center has no tenant-wide default agent limit, and the inventory API needs a delegated admin account.</li>
             <li><b>Promote to production through the review its zone requires</b> (sheet 08): Tier 2 for read-only agents in Zone A, Tier 3 for agents that take actions in Zone R, each with a cost owner, funding and a demand-based limit.</li>
           </ol>
         </div>
@@ -1393,9 +1395,10 @@ footer p{margin:0 0 4px;max-width:110ch}
           <ul>
             <li><b>Portal entry can't be blocked.</b> Anyone can open the harness experience, with or without a Copilot Studio licence. What you control is whether they can save, publish, spend and reach data.</li>
             <li><b>Building isn't free.</b> Building, previewing, testing and evaluating all consume credits, before anything is published. An environment with no credits is the closest thing to a block.</li>
+            <li><b>Agent limits can't prevent initial consumption.</b> An agent must consume credits before a limit can be set. Use the environment allocation and funding posture to bound exposure while the limit is unavailable.</li>
             <li><b>Developer and trial environments are billed.</b> They moved to usage-based billing on 1 Sep 2026, so routed personal dev environments need the zero-credit posture above.</li>
             <li><b>Capacity controls hit everything in an environment</b>: standard agents, agent flows, prompts and harness agents alike. Check before you change them.</li>
-            <li><b>The Harness column is admin-center only.</b> Automation has to derive the harness from inventory fields until <span class="mono">properties.harness</span> is returned.</li>
+            <li><b>Confirm inventory fields in your tenant.</b> Microsoft guidance describes <span class="mono">properties.harness</span>, but its newer sample says to derive the harness from other fields. Validate discovery before relying on automation.</li>
             <li><b>Apps are not agents.</b> Copilot Studio's <i>Create apps</i> path (preview) runs on Copilot Managed Runtime, and that path does have a switch: turn it off, or scope it to security groups, in the Microsoft 365 admin center. Harness agents have no such switch.</li>
           </ul>
         </div>
@@ -1473,7 +1476,7 @@ footer p{margin:0 0 4px;max-width:110ch}
               <tr><td class="k">Environment creation and developer environment assignment</td><td>Tenant</td><td>Unaccounted environments and capacity use</td><td>Tenant settings</td><td>Inventory: no new environments outside groups</td></tr>
               <tr><td class="k">Copilot Studio authors</td><td>Tenant</td><td>Publishing under pay-as-you-go by users outside the group. Not a portal or harness block: use environment security groups and security roles for that.</td><td>Tenant settings</td><td>Setting shows the security group</td></tr>
               <tr><td class="k">Add-on capacity assignment: Only specific admins</td><td>Tenant</td><td>Environment admins moving credits between environments</td><td>Tenant settings</td><td>Setting value</td></tr>
-              <tr><td class="k">Advanced connector policy</td><td>Group or environment</td><td>Any certified connector or action not on the allowlist, including MCP servers</td><td>Group › Rules</td><td>Policy status shows Applied</td></tr>
+              <tr><td class="k">Advanced connector policy</td><td>Group or environment</td><td>Certified connectors or actions not on the allowlist; MCP servers blocked individually</td><td>Group › Rules</td><td>Policy status shows Applied</td></tr>
               <tr><td class="k">Classic data policy</td><td>Tenant, or a list of environments</td><td>Mixing business and non-business data; custom, HTTP and Copilot Studio virtual connectors</td><td>Security › Data policies</td><td>Policy scope matches the group's environment list</td></tr>
               <tr><td class="k">Sharing rules (apps, flows, agents)</td><td>Group</td><td>Oversharing; sharing with security groups where excluded</td><td>Group › Rules</td><td>Rule published; Security score</td></tr>
               <tr><td class="k">Solution checker: Block · Unmanaged customizations</td><td>Group</td><td>Critical-issue imports; direct edits in production</td><td>Group › Rules</td><td>Rule published</td></tr>
@@ -1509,7 +1512,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <text class="s-m" x="34" y="90">flows (preview), Dataverse,</text><text class="s-m" x="34" y="108">model-driven apps, agents</text><text class="s-m" x="34" y="126">managed environments only</text><text class="s-m" x="34" y="144">alerts via Azure Monitor</text>
 <rect class="s-box" x="252" y="20" width="220" height="190" rx="12"/>
 <text class="s-c s-ca" x="266" y="44">HOURLY</text><text class="s-h" x="266" y="66">Monitor alerts (1 hour)</text>
-<text class="s-m" x="266" y="90">selected health metrics</text><text class="s-m" x="266" y="108">custom alert rules</text><text class="s-m" x="266" y="126">managed environments only</text>
+<text class="s-m" x="266" y="90">selected metrics (preview)</text><text class="s-m" x="266" y="108">resource-scoped rules</text><text class="s-m" x="266" y="126">managed environments only</text><text class="s-m" x="266" y="144">up to 10 per tenant</text>
 <rect class="s-box" x="484" y="20" width="220" height="190" rx="12"/>
 <text class="s-c s-ca" x="498" y="44">DAILY</text><text class="s-h" x="498" y="66">Daily signals</text>
 <text class="s-m" x="498" y="90">Monitor metrics and logs</text><text class="s-m" x="498" y="108">Purview audit (about 24 h)</text><text class="s-m" x="498" y="126">Copilot Studio consumption</text><text class="s-m" x="498" y="144">Azure cost (up to 24 h)</text><text class="s-m" x="498" y="162">Dataverse allocation alerts</text><text class="s-m" x="498" y="180">agent limit notifications</text>
@@ -1533,7 +1536,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <rect class="s-band" x="948" y="245" width="220" height="40" rx="8"/><text class="s-t" x="1058" y="270" text-anchor="middle">FinOps office · regions</text>
 </svg>
         </div>
-        <figcaption><b>Most Power Platform signals are daily, not real-time.</b> Monitor metrics are 24-hour aggregates (a few are hourly), audit events take up to about 24 hours, and so do Azure costs. For anything that needs minutes, such as a failing production flow, use Application Insights and Azure Monitor alerts. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
+        <figcaption><b>Most Power Platform signals are daily, not real-time.</b> Monitor metrics are 24-hour aggregates; hourly alerts are in preview for supported resource metrics, with one alert per resource and metric. Audit events take up to about 24 hours, and so do Azure costs. For anything that needs minutes, such as a failing production flow, use Application Insights and Azure Monitor alerts. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
       </figure>
       <div class="details">
         <div class="panel wide">
@@ -1542,7 +1545,7 @@ footer p{margin:0 0 4px;max-width:110ch}
             <thead><tr><th>Alert</th><th>Source</th><th>Threshold</th><th>Freshness</th><th>Routed to</th></tr></thead>
             <tbody>
               <tr><td class="k">High-use app, flow or agent unhealthy</td><td>Monitor, predefined by Microsoft, on by default</td><td>Fixed: availability or success rate under 90% for high-use resources</td><td>Daily</td><td>Platform operations</td></tr>
-              <tr><td class="k">Production flow or app degraded</td><td>Monitor custom alert rule (managed environments only)</td><td>Proposal: success rate under 95%</td><td>Daily, or hourly for some metrics</td><td>App owner + regional hub</td></tr>
+              <tr><td class="k">Production flow or app degraded</td><td>Monitor custom alert rule (managed environments only)</td><td>Proposal: success rate under 95%</td><td>Daily, or hourly for supported resource metrics (preview; 10 per tenant)</td><td>App owner + regional hub</td></tr>
               <tr><td class="k">Flow run failures</td><td>Application Insights + Azure Monitor alert</td><td>Proposal: 3 failures in 15 minutes</td><td>Minutes</td><td>App owner on-call</td></tr>
               <tr><td class="k">Agent nearing its credit limit</td><td>Copilot Studio agent limit notification</td><td>Proposal: 80% of monthly limit</td><td>Daily</td><td>Agent owner + FinOps</td></tr>
               <tr><td class="k">Environment out of Copilot Credits</td><td>Copilot Studio enforcement and admin notification</td><td>Allocation exhausted; prepaid tenant enforcement at 125%</td><td>Daily</td><td>FinOps office</td></tr>
@@ -1619,8 +1622,8 @@ footer p{margin:0 0 4px;max-width:110ch}
           <li>Every number shows its source and its as-of date, because most sources lag by up to a day.</li>
           <li>Every report names the action it drives and who owns that action.</li></ul></div>
         <div class="panel note"><span class="kicker">Watch out for</span><h2>Common traps</h2><ul>
-          <li><b>Data export is in preview</b> and covers apps and flows only. Use the Inventory API for agents.</li>
-          <li><b>The Inventory API needs a delegated admin account.</b> Plan how the scheduled job signs in.</li>
+          <li><b>Inventory data export has stopped.</b> Use the Inventory API for apps, flows and agents; schedule extracts to the lakehouse. Usage and environment exports remain in preview and will retire later.</li>
+          <li><b>The Inventory API needs a delegated admin account.</b> Plan how the scheduled job signs in, or evaluate Azure Resource Graph for app-only queries and verify access and coverage.</li>
           <li><b>Licence reports use 30-day windows.</b> Don't compare them directly with calendar-month cost.</li></ul></div>
       </div>
     </div>
@@ -1839,7 +1842,7 @@ footer p{margin:0 0 4px;max-width:110ch}
             <thead><tr><th>Date</th><th>What happens</th><th>Pre-decided response</th><th>Owner</th></tr></thead>
             <tbody>
               <tr><td class="k">15 Jan 2027</td><td>Deletion of unmanaged developer environments starts. Those marked suspended since 15 Dec 2026 still work until deletion.</td><td>List them (type Developer, Managed = No). Convert the ones with licensed makers to managed, export solutions from the rest, then let them go. A tenant admin can recover a deleted environment for 28 days; convert it after recovery to keep it.</td><td>Regional hubs</td></tr>
-              <tr><td class="k">Feb 2027</td><td>Unlicensed users can't open apps or flows in managed environments.</td><td>Run the <i>Users requiring licenses in Managed Environments</i> report monthly from now; keep auto-claim headroom; keep a demote list for environments that can't be licensed in time.</td><td>FinOps office</td></tr>
+              <tr><td class="k">Feb 2027</td><td>Users without an appropriate licence can't open apps in managed environments. Flow use also requires appropriate licensing.</td><td>Run the <i>Users requiring licenses in Managed Environments</i> report monthly from now; keep auto-claim headroom; keep a demote list for environments that can't be licensed in time.</td><td>FinOps office</td></tr>
               <tr><td class="k">15 Sep 2027</td><td>Dataverse for Teams environments not upgraded to Dataverse are marked suspended but still work; deletion starts on 30 Oct 2027.</td><td>Inventory by last activity. Upgrade the ones still used (needs free Dataverse capacity equal to their size, and licences). Let the rest expire. A tenant admin can recover a deleted environment for 28 days; upgrade it after recovery to keep it. Existing 2 GB limits and enforcement stay until then.</td><td>Regional hubs</td></tr>
               <tr><td class="k">Contract end</td><td>Existing AI Builder credits stop; AI Builder features draw Copilot Credits.</td><td>Allocation planned per environment on sheet 05; auto-renew off on AI Builder add-ons.</td><td>FinOps office</td></tr>
             </tbody>
@@ -1851,11 +1854,11 @@ footer p{margin:0 0 4px;max-width:110ch}
             <thead><tr><th>Eventuality</th><th>Early signal</th><th>Pre-decided response</th><th>Touches</th></tr></thead>
             <tbody>
               <tr><td class="k">Advanced connector policies add custom and HTTP connectors as a rule type</td><td>ACP page, <i>Known limitations</i>; message center</td><td>Move Zone R groups from mixed mode to <i>Advanced connector policies only</i> one group at a time, then Zone A. Retire the classic policies for those scopes. Keep classic policies for Copilot Studio virtual connectors until their own rules ship.</td><td>03, 10B</td></tr>
-              <tr><td class="k">Copilot Studio virtual connectors get dedicated governance rules</td><td>Data policies page; new group rules (for example <i>Skills in Copilot Studio</i>)</td><td>Re-map channel, authentication and knowledge controls to the rules; update gate 3 of Scenario C; remove the virtual-connector rows from the classic policy once covered.</td><td>03, 10C</td></tr>
+              <tr><td class="k">Dedicated agent settings replace remaining virtual-connector controls</td><td>ACP guidance and agent settings; preview and coverage changes</td><td>Channels, authentication, skills and knowledge have dedicated settings. Validate coverage and enforcement before removing classic controls; in mixed mode channel and authentication controls both apply.</td><td>03, 10C</td></tr>
               <tr><td class="k">Copilot Credit pack size, price or the 125% enforcement point changes</td><td>Message center; licensing guide</td><td>Re-run the sizing on sheet 05, re-base allocations and cross-charge rates, FinOps board signs off before the next close.</td><td>05, 11</td></tr>
               <tr><td class="k">The managed-environment licence enforcement date moves</td><td>Licensing page; in-app warnings</td><td>Keep D4. The monthly licence report and the demote list already exist; only the deadline on sheet 00 changes.</td><td>00, 02</td></tr>
               <tr><td class="k">Group rules are added, renamed or get new defaults</td><td>Rules gallery; daily sweep</td><td>Quarterly rule-baseline review. Apply through the Power Platform API or <span class="mono">pac</span> so all regions match; remember a removed rule doesn't undo itself.</td><td>02, 11</td></tr>
-              <tr><td class="k">Data export (preview) or the inventory API changes or is withdrawn</td><td>Monitoring and data export pages</td><td>Lakehouse ingestion isolates reports from the source. Fall back to the admin center Inventory pages and Purview audit (about 24 hours behind).</td><td>06</td></tr>
+              <tr><td class="k">Remaining data exports or the inventory API change or are withdrawn</td><td>Monitoring and data export pages</td><td>Inventory export has stopped; schedule Inventory API extracts. Lakehouse ingestion isolates reports from the source. If the API is withdrawn, fall back to the admin center Inventory pages and Purview audit (about 24 hours behind).</td><td>06, 11</td></tr>
               <tr><td class="k">Connector endpoint filtering never leaves preview, or is removed</td><td>Endpoint filtering page</td><td>Nothing in Zone R depends on it: APIM allowlists and VNet delegation are the enforcement. Remove the layer-2 filter rows.</td><td>03, 07</td></tr>
               <tr><td class="k">Microsoft adds an admin switch for the GitHub Copilot harness</td><td>Harness FAQ, checked daily</td><td>Add it as gate 0 of Scenario C and set it per the posture table. Keep the four gates: building still bills credits wherever the harness is allowed.</td><td>10C</td></tr>
               <tr><td class="k">Conditional Access on agent identities extends beyond Teams</td><td>Agent identities page</td><td>Turn it on for Zone R agents first; bring roadmap phase 3 forward.</td><td>07, 09</td></tr>
@@ -1949,7 +1952,7 @@ footer p{margin:0 0 4px;max-width:110ch}
         <div class="dhead"><span class="dcode">PPA-12D</span><span class="dtitle">Two enforcement ladders: Dataverse storage and Copilot Credits</span>
           <button class="expand" type="button">⤢ Expand</button></div>
         <div class="dbody">
-<svg viewBox="0 0 1200 330" role="img" aria-label="Two ladders of what happens as limits are exceeded. Dataverse storage: notifications from 85 percent, lifecycle operations blocked at 100 percent, sandboxes in administration mode after 30 days and disabled after 90 days while production is never disabled. Copilot Credits: alert at 80 percent of an allocation, credit features fail at 100 percent when pool draw is off, prepaid tenant enforcement at 125 percent, and the agent monthly limit as the only per-agent hard stop.">
+<svg viewBox="0 0 1200 330" role="img" aria-label="Two ladders of what happens as limits are exceeded. Dataverse storage: notifications from 85 percent, lifecycle operations blocked at 100 percent, eligible sandboxes in administration mode after 30 days and disabled after 90 days while production is never disabled. Copilot Credits: alert at 80 percent of an allocation, credit features fail at 100 percent when pool draw is off, prepaid tenant enforcement at 125 percent, and the agent monthly limit as a per-agent hard stop.">
 <defs>
   <marker id="m33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0L10,5L0,10z"/></marker>
 </defs>
@@ -1959,7 +1962,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <line class="s-ln" x1="300" y1="94" x2="317" y2="94" marker-end="url(#m33)"/>
 <rect class="s-box" x="320" y="44" width="270" height="100" rx="10"/><text class="s-h s-cr" x="332" y="66">100% · day T0</text><text class="s-m" x="332" y="86">create, copy, restore and recover</text><text class="s-m" x="332" y="102">blocked (each needs 1 GB free)</text><text class="s-m" x="332" y="118">45-day extension is temporary</text>
 <line class="s-ln" x1="590" y1="94" x2="607" y2="94" marker-end="url(#m33)"/>
-<rect class="s-box" x="610" y="44" width="270" height="100" rx="10"/><text class="s-h s-cr" x="622" y="66">T0 + 30 days</text><text class="s-m" x="622" y="86">sandboxes enter administration</text><text class="s-m" x="622" y="102">mode; admins may lift it to fix</text><text class="s-m" x="622" y="118">the timer keeps running</text>
+<rect class="s-box" x="610" y="44" width="270" height="100" rx="10"/><text class="s-h s-cr" x="622" y="66">T0 + 30 days</text><text class="s-m" x="622" y="86">eligible sandboxes enter admin</text><text class="s-m" x="622" y="102">mode; admins may lift it to fix</text><text class="s-m" x="622" y="118">the timer keeps running</text>
 <line class="s-ln" x1="880" y1="94" x2="897" y2="94" marker-end="url(#m33)"/>
 <rect class="s-box" x="900" y="44" width="270" height="100" rx="10"/><text class="s-h s-cr" x="912" y="66">T0 + 90 days</text><text class="s-m" x="912" y="86">sandbox sign-in blocked for all</text><text class="s-m" x="912" y="102">data export through support only</text><text class="s-m" x="912" y="118">production is never disabled</text>
 
@@ -1974,7 +1977,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <rect class="s-acc" x="900" y="202" width="270" height="100" rx="10"/><text class="s-h" x="912" y="224">Agent monthly limit</text><text class="s-m" x="912" y="244">Stop usage halts that agent</text><text class="s-m" x="912" y="260">not instant; agent flows continue</text><text class="s-m" x="912" y="276">the only per-agent hard stop</text>
 </svg>
         </div>
-        <figcaption><b>Microsoft has already decided most of what happens when a limit is crossed.</b> The blueprint's job is to act before the next rung: free storage before day 30, raise an allocation before 100%, and keep every agent under a monthly limit so one runaway can't drag an environment to enforcement. Production Dataverse environments are never put into administration mode or disabled by the storage lifecycle, but they can't be created, copied or restored while the tenant is over. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
+        <figcaption><b>Microsoft has already decided most of what happens when a limit is crossed.</b> The blueprint's job is to act before the next rung: free storage before day 30, raise an allocation before 100%, and keep agents under monthly limits once eligible. Production environments aren't put into administration mode or disabled by the storage lifecycle. Pay-as-you-go sandboxes and tenants with Dynamics 365 Finance and Operations applications, environments or consumption are excluded from this rollout. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
       </figure>
       <div class="details">
         <div class="panel wide">
@@ -1983,13 +1986,13 @@ footer p{margin:0 0 4px;max-width:110ch}
             <thead><tr><th>Incident</th><th>How you'll know</th><th>Pre-decided response</th><th>Recovery facts</th></tr></thead>
             <tbody>
               <tr><td class="k">An environment runs out of Copilot Credits</td><td>Monitor alert at 80%; enforcement notice at 100%</td><td>The cost owner raises the allocation from their own budget, or approves pay-as-you-go with an Azure budget. Lower the limit on the heaviest agent first. Back-charge any tenant-pool draw.</td><td>With pool draw off, credit-consuming features in that environment fail until credits are added.</td></tr>
-              <tr><td class="k">The tenant goes over its Dataverse storage entitlement</td><td>Weekly notifications from 85%; banner in the admin center and maker portals</td><td>Free storage (audit logs, cold data), move busy sandboxes to pay-as-you-go, buy capacity or request a 45-day extension. Resolve before day 30.</td><td>Ladder in PPA-12D. Sandboxes on pay-as-you-go don't progress through it.</td></tr>
+              <tr><td class="k">The tenant goes over its Dataverse storage entitlement</td><td>Weekly notifications from 85%; banner in the admin center and maker portals</td><td>Free storage (audit logs, cold data), move busy sandboxes to pay-as-you-go, buy capacity or request a 45-day extension. Resolve before day 30.</td><td>Ladder in PPA-12D. Pay-as-you-go sandboxes and tenants with Finance and Operations applications, environments or consumption are excluded from the rollout.</td></tr>
               <tr><td class="k">A region's Dataverse is unavailable</td><td>Microsoft 365 service health; users</td><td>Zone R production environments with self-service disaster recovery on: run an emergency failover (the admin center shows the data loss first); fail back when the region returns. Everything else waits for Microsoft.</td><td>Self-service disaster recovery needs a managed production environment and an Azure region pair; replication lag is typically under 15 minutes; Fabric link doesn't fail over; not offered in Brazil or South Africa.</td></tr>
               <tr><td class="k">Data leaves through a connector or an agent</td><td>Purview audit (about 24 hours); Sentinel; data policy violation</td><td>Quarantine the app or agent, tighten the policy, and run the incident process with the Cyber Defense Center using audit and inventory as evidence.</td><td>Quarantine removes end-user access without deleting anything.</td></tr>
               <tr><td class="k">An environment is deleted by mistake</td><td>Environment history; owner</td><td>Recover it from <i>Recently deleted environments</i>, then re-enable solution flows (child before parent), re-authorise connections and check application users.</td><td>7 days to recover; 28 days for production with Dynamics 365 apps. Needs 1 GB of free capacity.</td></tr>
               <tr><td class="k">Production data is deleted or corrupted</td><td>Owner report; audit</td><td>Restore a backup to a sandbox and copy the records back, or switch production to sandbox, restore, and switch back at once.</td><td>Backups: 7 days by default; 7, 14, 21 or 28 days for production managed environments, set by the group rule. You can't restore straight over a production environment.</td></tr>
               <tr><td class="k">The default environment is warned of inactivity deletion</td><td>Admin emails; countdown in <i>Environment state</i></td><td>Trigger activity and find out why usage stopped. Tenants with premium licences are excluded from this cleanup anyway.</td><td>Default environments are deleted after 120 days of inactivity (402 with flows), recoverable as a sandbox for 7 days.</td></tr>
-              <tr><td class="k">A platform admin leaves or is unreachable</td><td>Leaver process; PIM activity</td><td>Admin rights are PIM-eligible, not permanent; two emergency-access accounts follow Microsoft Entra guidance; Pipelines and automation run as service principals, so nothing runs as a person.</td><td>Delegated deployment uses the service principal's rights, not the requester's.</td></tr>
+              <tr><td class="k">A platform admin leaves or is unreachable</td><td>Leaver process; PIM activity</td><td>Admin rights are PIM-eligible, not permanent; two emergency-access accounts follow Microsoft Entra guidance. Pipelines use service principals. Plan continuity for automation that needs delegated access, including the Inventory API.</td><td>Delegated deployment uses the service principal's rights, not the requester's.</td></tr>
               <tr><td class="k">A restored environment behaves differently</td><td>Post-restore checks</td><td>Re-share apps with security groups (restores drop <i>Everyone</i> sharing), set connection references, re-create custom connectors if needed, turn solution flows on.</td><td>Canvas app IDs change after a restore; update bookmarks and links.</td></tr>
               <tr><td class="k">The daily refresh stops working</td><td>The workflow fails loudly; no new rows in <span class="mono">.github/refresh-log.md</span></td><td>Renew <span class="mono">COPILOT_ASSIGN_TOKEN</span> (the current one expires about 13 Jan 2027). If the Copilot coding agent is unavailable, the issue still opens for a person to work through the checklist. The quarterly deep review catches anything the sweep missed.</td><td>Logging each review commits to the repository, which keeps GitHub from disabling the schedule after 60 idle days.</td></tr>
             </tbody>
@@ -2025,6 +2028,9 @@ footer p{margin:0 0 4px;max-width:110ch}
       <li><a href="https://learn.microsoft.com/en-us/training/modules/govern-data-policies/5-design-data-policy-strategy">Design a data policy strategy</a>, Microsoft Learn training</li>
       <li><a href="https://www.itelio.com/en/microsoft-message-center/mc1403390">Advanced connector policies GA</a>, message center mirror</li>
       <li><a href="https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-overview">Pay-as-you-go overview</a> and <a href="https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-usage-costs">usage costs</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/power-platform/admin/auto-claim-licensing">Power Apps auto-claim policies</a> and <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-studio-costs">Microsoft 365 resource-based spending policies</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/power-platform/admin/self-service-analytics">Data export retirement</a> and <a href="https://learn.microsoft.com/power-platform/admin/inventory-sample-queries">inventory sample queries</a>, Microsoft Learn</li>
+      <li><a href="https://learn.microsoft.com/power-platform/admin/power-platform-inventory">Power Platform inventory access and limitations</a>, Microsoft Learn</li>
       <li><a href="https://mc.merill.net/message/MC1163767">MC1163767: AI Builder end of sale and transition to Copilot Credits</a></li>
       <li><a href="https://pupuweb.com/mc1485055-microsoft-ai-builder-retirement-of-ai-builder-capacity-add-ons/">MC1485055: AI Builder capacity add-on retirement</a></li>
       <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/admin-use-entra-agent-identities">Entra Agent IDs for Copilot Studio agents</a>, Microsoft Learn</li>
