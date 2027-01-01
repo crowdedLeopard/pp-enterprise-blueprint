@@ -1353,11 +1353,11 @@ footer p{margin:0 0 4px;max-width:110ch}
 
 <rect class="s-band" x="10" y="256" width="1180" height="76" rx="12"/>
 <text class="s-c" x="24" y="274">DETECT AND CORRECT · DAILY AUTOMATION</text>
-<rect class="s-box" x="30" y="284" width="250" height="34" rx="8"/><text class="s-t" x="42" y="306">Inventory: harness = GitHub Copilot</text>
+<rect class="s-box" x="30" y="284" width="250" height="34" rx="8"/><text class="s-t" x="42" y="306">Inventory: identify harness agents</text>
 <line class="s-ln" x1="280" y1="301" x2="297" y2="301" marker-end="url(#m12)"/>
 <rect class="s-box" x="300" y="284" width="170" height="34" rx="8"/><text class="s-t" x="312" y="306">Classify environment</text>
 <line class="s-ln" x1="470" y1="301" x2="487" y2="301" marker-end="url(#m12)"/>
-<rect class="s-box" x="490" y="284" width="220" height="34" rx="8"/><text class="s-t" x="502" y="306">Apply dev limit + Stop usage</text>
+<rect class="s-box" x="490" y="284" width="220" height="34" rx="8"/><text class="s-t" x="502" y="306">Set limit when eligible</text>
 <line class="s-ln" x1="710" y1="301" x2="727" y2="301" marker-end="url(#m12)"/>
 <rect class="s-box" x="730" y="284" width="250" height="34" rx="8"/><text class="s-t" x="742" y="306">Notify owner; quarantine if needed</text>
 <path class="s-lna" d="M951,284 V233" marker-end="url(#m12a)"/>
@@ -1396,6 +1396,7 @@ footer p{margin:0 0 4px;max-width:110ch}
             <li><b>Portal entry can't be blocked.</b> Anyone can open the harness experience, with or without a Copilot Studio licence. What you control is whether they can save, publish, spend and reach data.</li>
             <li><b>Building isn't free.</b> Building, previewing, testing and evaluating all consume credits, before anything is published. An environment with no credits is the closest thing to a block.</li>
             <li><b>Agent limits can't prevent initial consumption.</b> An agent must consume credits before a limit can be set. Use the environment allocation and funding posture to bound exposure while the limit is unavailable.</li>
+            <li><b>Check Microsoft 365 spending policies.</b> These postures assume no resource-based policy covers the agent or environment. Such a policy takes precedence over Power Platform allocations and billing plans (sheet 05).</li>
             <li><b>Developer and trial environments are billed.</b> They moved to usage-based billing on 1 Sep 2026, so routed personal dev environments need the zero-credit posture above.</li>
             <li><b>Capacity controls hit everything in an environment</b>: standard agents, agent flows, prompts and harness agents alike. Check before you change them.</li>
             <li><b>Confirm inventory fields in your tenant.</b> Microsoft guidance describes <span class="mono">properties.harness</span>, but its newer sample says to derive the harness from other fields. Validate discovery before relying on automation.</li>
@@ -1974,7 +1975,7 @@ footer p{margin:0 0 4px;max-width:110ch}
 <line class="s-ln" x1="590" y1="252" x2="607" y2="252" marker-end="url(#m33)"/>
 <rect class="s-box" x="610" y="202" width="270" height="100" rx="10"/><text class="s-h s-cr" x="622" y="224">125% of the prepaid pool</text><text class="s-m" x="622" y="244">Microsoft enforces the prepaid</text><text class="s-m" x="622" y="260">tenant pool at 125% of purchase</text><text class="s-m" x="622" y="276">only pay-as-you-go keeps going</text>
 <line class="s-ln" x1="880" y1="252" x2="897" y2="252" marker-end="url(#m33)"/>
-<rect class="s-acc" x="900" y="202" width="270" height="100" rx="10"/><text class="s-h" x="912" y="224">Agent monthly limit</text><text class="s-m" x="912" y="244">Stop usage halts that agent</text><text class="s-m" x="912" y="260">not instant; agent flows continue</text><text class="s-m" x="912" y="276">the only per-agent hard stop</text>
+<rect class="s-acc" x="900" y="202" width="270" height="100" rx="10"/><text class="s-h" x="912" y="224">Agent monthly limit</text><text class="s-m" x="912" y="244">Stop usage halts that agent</text><text class="s-m" x="912" y="260">not instant; agent flows continue</text><text class="s-m" x="912" y="276">available after initial consumption</text>
 </svg>
         </div>
         <figcaption><b>Microsoft has already decided most of what happens when a limit is crossed.</b> The blueprint's job is to act before the next rung: free storage before day 30, raise an allocation before 100%, and keep agents under monthly limits once eligible. Production environments aren't put into administration mode or disabled by the storage lifecycle. Pay-as-you-go sandboxes and tenants with Dynamics 365 Finance and Operations applications, environments or consumption are excluded from this rollout. <span class="tap-hint">Tap the diagram to enlarge it.</span></figcaption>
